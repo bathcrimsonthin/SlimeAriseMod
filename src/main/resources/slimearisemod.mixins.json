@@ -18,7 +18,8 @@
 		"NaturalSpawnerAccessor",
 		"SlimeStackBehaviorMixin$MobStackMixin",
 		"SlimeStackBehaviorMixin$LivingEntityStackMixin",
-		"MobAllyTargetMixin"
+		"MobAllyTargetMixin",
+		"PufferfishRiderMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

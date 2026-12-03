@@ -58,6 +58,18 @@ public class PufferfishSlimeEntity extends Slime {
     }
 
     @Override
+    public boolean canAttack(LivingEntity target) {
+        if (target instanceof Mob mob) {
+            SlimeAriseConfig.PufferfishSlimeAttackMode attackMode =
+                    SlimeAriseConfig.get().behavior.pufferfishSlimeAttackMode;
+            if (!this.canAttackMob(mob, attackMode, AlliedSlimeHelper.isAlliedSlime(this))) {
+                return false;
+            }
+        }
+        return super.canAttack(target);
+    }
+
+    @Override
     public void tick() {
         super.tick();
 

@@ -251,6 +251,16 @@ public class EnderSlimeEntity extends Slime implements NeutralMob {
     }
 
     @Override
+    public void playerTouch(Player player) {
+        // 敵対している（ターゲットまたは怒り対象）プレイヤーにのみ接触ダメージを与える
+        if (this.isDealsDamage()
+                && !AlliedSlimeHelper.shouldProtectTarget(this, player)
+                && (this.getTarget() == player || this.isAngryAt(player))) {
+            this.dealDamage(player);
+        }
+    }
+
+    @Override
     public void push(Entity entity) {
         super.push(entity);
         // バニラ Slime#push は IronGolem のみ対象のため、敵対対象の Endermite にも接触ダメージを発生させる
