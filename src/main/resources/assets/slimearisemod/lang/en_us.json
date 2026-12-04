@@ -4,6 +4,7 @@
   "item.slimearisemod.witch_slime_ball": "Witch Slimeball",
   "item.slimearisemod.ender_slime_ball": "Ender Slimeball",
   "item.slimearisemod.wither_slime_ball": "Wither Slime Ball",
+  "item.slimearisemod.earth_slime_ball": "Earth Slime Ball",
 
   "item.slimearisemod.slimy_crown": "Slimy Crown",
   "item.slimearisemod.slimy_crown.tooltip": "Hold it aloft under the open sky of a swamp on a full moon night...",
@@ -46,6 +47,8 @@
   "advancement.slimearisemod.craft_slime_solvent.title": "Slime Dissolution",
   "advancement.slimearisemod.craft_slime_solvent.description": "Craft a Slime Solvent",
 
+  "item.slimearisemod.pseudo_celestial_sphere": "Pseudo Celestial Sphere",
+
   "item.slimearisemod.ender_slime_ball.tooltip.1": "Accelerates on each bounce and swaps positions on direct mob hit",
   "item.slimearisemod.ender_slime_ball.tooltip.2": "Use again while airborne to consume another and warp immediately",
   "item.slimearisemod.ender_slime_ball.unsafe": "Teleport aborted due to hazardous landing",
@@ -64,6 +67,11 @@
   "item.slimearisemod.mystery_lingering_potion": "Mystery Lingering Potion",
 
   "itemGroup.slimearisemod.slime_arise_tab": "Slime Arise",
+
+  "entity.slimearisemod.earth_slime": "Earth Slime",
+  "entity.slimearisemod.earth_spike": "Earth Spike",
+  "entity.slimearisemod.liquid_orb": "Liquid Orb",
+  "item.slimearisemod.earth_slime_spawn_egg": "Earth Slime Spawn Egg",
 
   "entity.slimearisemod.blaze_slime": "Blaze Slime",
   "entity.slimearisemod.rabbit_slime": "Rabbit Slime",
@@ -126,5 +134,12 @@
   "advancements.slimearisemod.craft_slime_arrow.title": "Bouncing Shot",
   "advancements.slimearisemod.craft_slime_arrow.description": "Craft a Slime Arrow",
   "advancements.slimearisemod.craft_sticky_torch.title": "Light Anywhere",
-  "advancements.slimearisemod.craft_sticky_torch.description": "Craft a Sticky Torch"
+  "advancements.slimearisemod.craft_sticky_torch.description": "Craft a Sticky Torch",
+
+  "advancements.slimearisemod.kill_earth_slime.title": "Slime of the Living World",
+  "advancements.slimearisemod.kill_earth_slime.description": "Defeat an Earth Slime",
+  "advancements.slimearisemod.spit_at_the_heavens.title": "Spit at the Heavens",
+  "advancements.slimearisemod.spit_at_the_heavens.description": "Shoot an arrow at an Earth Slime and witness it fall from the sky",
+  "advancements.slimearisemod.craft_pseudo_celestial_sphere.title": "Celestial Sphere in Hand",
+  "advancements.slimearisemod.craft_pseudo_celestial_sphere.description": "Craft a Pseudo-Celestial Sphere"
 }

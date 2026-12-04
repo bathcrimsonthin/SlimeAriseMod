@@ -31,36 +31,25 @@ public class SlimeAriseConfig {
     // --- 1. ディメンション別の湧き方モード ---
 
     public enum OverworldSpawnMode {
-        /** 暗ければどこでも湧く（デフォルト・現状維持） */
         DARK_EVERYWHERE,
-        /** スライムチャンクか特定バイオーム（湿地・マングローブの沼地）のみに湧く（バニラ準拠） */
         VANILLA,
-        /** 湧かない */
         DISABLED
     }
 
     public enum NetherSpawnMode {
-        /** 特定のバイオーム及びネザー要塞に湧く（デフォルト・現状維持） */
         BIOME_AND_FORTRESS,
-        /** ネザー全域でマグマキューブと同じ湧き方をする */
         MAGMA_CUBE_LIKE,
-        /** 湧かない */
         DISABLED
     }
 
     public enum EndSpawnMode {
-        /** 湧く（デフォルト・現状維持） */
         ENABLED,
-        /** 湧かない */
         DISABLED
     }
 
     public enum PufferfishSlimeAttackMode {
-        /** プレイヤーおよび周囲のモブを無差別に攻撃する */
         INDISCRIMINATE,
-        /** クリーパーやボムスライムなど爆発するモブを除いて攻撃する */
         EXCLUDE_EXPLOSIVE,
-        /** 他のモブを攻撃しない（プレイヤーのみ攻撃する） */
         NO_MOBS
     }
 
@@ -92,9 +81,7 @@ public class SlimeAriseConfig {
     public StackingSettings stacking = new StackingSettings();
 
     public static class StackingSettings {
-        /** 積み重なってスポーンする確率 (0.0 ~ 1.0 / デフォルト 0.08 = 8%で2段以上、92%は1段) */
         public double stackSpawnChance = 0.08D;
-        /** 2段になった後、さらに3段目以降が追加で積まれる確率 (デフォルト 0.15 = 全体で二段6.8%・三段1.2%) */
         public Double additionalStackChance = 0.15D;
         public int minStackCount = 2;
         public int maxStackCount = 3;
@@ -112,6 +99,15 @@ public class SlimeAriseConfig {
         public String _comment_pufferfishAttackMode = "pufferfishSlimeAttackMode: INDISCRIMINATE / EXCLUDE_EXPLOSIVE / NO_MOBS";
         /** フグスライムの対モブ攻撃モード */
         public PufferfishSlimeAttackMode pufferfishSlimeAttackMode = PufferfishSlimeAttackMode.EXCLUDE_EXPLOSIVE;
+
+        /** 地球スライムが命中した飛翔体を吸収し、数秒後にオーバーワールド上空から降らせるか */
+        public boolean allowEarthSlimeSkyfallLink = true;
+
+        /** 地球スライムの飛翔体転移までの遅延ティック（デフォルト 8 = 0.4秒） */
+        public int earthSlimeSkyfallDelayTicks = 8;
+
+        /** 地球スライムが周囲の地形（土/石/液体）に応じた特殊攻撃を行うか */
+        public boolean allowEarthSlimeEnvironmentAttacks = true;
     }
 
     // --- 5. スライム種類別の湧き率（weight=0 で個別無効化） ---
@@ -145,6 +141,7 @@ public class SlimeAriseConfig {
         public SpawnEntry rabbitSlime = new SpawnEntry(60, 4, 4);
         public SpawnEntry bombSlime = new SpawnEntry(60, 4, 4);
         public SpawnEntry enderSlime = new SpawnEntry(60, 4, 4);
+        public SpawnEntry earthSlime = new SpawnEntry(8, 1, 2);
     }
 
     public static class NetherBiomeSpawns {
@@ -155,12 +152,14 @@ public class SlimeAriseConfig {
         public SpawnEntry witherSlimeSoulSandValley = new SpawnEntry(30, 2, 4);
         public SpawnEntry witherSlimeFortress = new SpawnEntry(10, 2, 4);
         public SpawnEntry enderSlimeWarpedForest = new SpawnEntry(1, 4, 4);
+        public SpawnEntry earthSlimeNether = new SpawnEntry(4, 1, 2);
     }
 
     public static class NetherMagmaCubeLikeSpawns {
         public SpawnEntry blazeSlime = new SpawnEntry(15, 2, 4);
         public SpawnEntry witherSlime = new SpawnEntry(10, 2, 4);
         public SpawnEntry enderSlime = new SpawnEntry(5, 2, 4);
+        public SpawnEntry earthSlime = new SpawnEntry(3, 1, 2);
     }
 
     public static class EndSpawns {
@@ -234,10 +233,17 @@ public class SlimeAriseConfig {
         if (behavior.pufferfishSlimeAttackMode == null) {
             behavior.pufferfishSlimeAttackMode = PufferfishSlimeAttackMode.EXCLUDE_EXPLOSIVE;
         }
+        behavior.earthSlimeSkyfallDelayTicks = Math.max(10, Math.min(200, behavior.earthSlimeSkyfallDelayTicks));
 
         if (overworld == null) overworld = new OverworldSpawns();
+        if (overworld.earthSlime == null) overworld.earthSlime = new SpawnEntry(8, 1, 2);
+
         if (netherBiomeAndFortress == null) netherBiomeAndFortress = new NetherBiomeSpawns();
+        if (netherBiomeAndFortress.earthSlimeNether == null) netherBiomeAndFortress.earthSlimeNether = new SpawnEntry(4, 1, 2);
+
         if (netherMagmaCubeLike == null) netherMagmaCubeLike = new NetherMagmaCubeLikeSpawns();
+        if (netherMagmaCubeLike.earthSlime == null) netherMagmaCubeLike.earthSlime = new SpawnEntry(3, 1, 2);
+
         if (end == null) end = new EndSpawns();
     }
 }

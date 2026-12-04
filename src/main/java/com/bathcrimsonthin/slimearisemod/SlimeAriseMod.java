@@ -5,8 +5,10 @@ import com.bathcrimsonthin.slimearisemod.block.ModBlocks;
 import com.bathcrimsonthin.slimearisemod.config.SlimeAriseConfig;
 import com.bathcrimsonthin.slimearisemod.entity.ModEntities;
 import com.bathcrimsonthin.slimearisemod.entity.ModEntitySpawns;
+import com.bathcrimsonthin.slimearisemod.entity.SkyfallLinkManager;
 import com.bathcrimsonthin.slimearisemod.item.ModItemGroups;
 import com.bathcrimsonthin.slimearisemod.item.ModItems;
+import com.bathcrimsonthin.slimearisemod.item.PseudoCelestialSphereItem;
 import com.bathcrimsonthin.slimearisemod.mixin.AreaEffectCloudAccessor;
 import com.bathcrimsonthin.slimearisemod.particle.ModParticles;
 import com.bathcrimsonthin.slimearisemod.recipe.ModRecipes;
@@ -45,6 +47,8 @@ public class SlimeAriseMod implements ModInitializer {
 		ModRecipes.registerRecipes();
 		ModEntitySpawns.registerSpawns();
 		ModCriteriaTriggers.registerTriggers();
+		SkyfallLinkManager.register();
+		PseudoCelestialSphereItem.registerEvents();
 	}
 
 }

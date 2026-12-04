@@ -172,6 +172,57 @@ public class ModEntities {
                     .build("slime_solvent_projectile")
     );
 
+    public static final EntityType<EarthSlimeEntity> EARTH_SLIME = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "earth_slime"),
+            EntityType.Builder.of(EarthSlimeEntity::new, MobCategory.MONSTER)
+                    .sized(0.5202F, 0.5202F)
+                    .eyeHeight(0.325F)
+                    .spawnDimensionsScale(4.0F)
+                    .clientTrackingRange(10)
+                    .build("earth_slime")
+    );
+
+    public static final EntityType<EarthSpikeEntity> EARTH_SPIKE = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "earth_spike"),
+            EntityType.Builder.<EarthSpikeEntity>of(EarthSpikeEntity::new, MobCategory.MISC)
+                    .sized(0.6F, 1.2F)
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .build("earth_spike")
+    );
+
+    public static final EntityType<LiquidOrbProjectile> LIQUID_ORB = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "liquid_orb"),
+            EntityType.Builder.<LiquidOrbProjectile>of(LiquidOrbProjectile::new, MobCategory.MISC)
+                    .sized(0.65F, 0.65F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1) // 毎ティック同期して動きを完全に滑らかにする
+                    .build()
+    );
+
+    public static final EntityType<ShockwaveBlockEntity> SHOCKWAVE_BLOCK = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "shockwave_block"),
+            EntityType.Builder.<ShockwaveBlockEntity>of(ShockwaveBlockEntity::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build("shockwave_block")
+    );
+
+    public static final EntityType<EarthSlimeBallProjectile> EARTH_SLIME_BALL_PROJECTILE = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "earth_slime_ball_projectile"),
+            EntityType.Builder.<EarthSlimeBallProjectile>of(EarthSlimeBallProjectile::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build()
+    );
+
     public static void registerModEntities() {
         SlimeAriseMod.LOGGER.info("Registering Mod Entities for " + SlimeAriseMod.MOD_ID);
 
@@ -185,5 +236,6 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(STONECUTTER_SLIME, StonecutterSlimeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(WITHER_SLIME, WitherSlimeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(KING_SLIME, KingSlimeEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(EARTH_SLIME, EarthSlimeEntity.createAttributes());
     }
 }

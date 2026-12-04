@@ -1,0 +1,30 @@
+{
+  "parent": "slimearisemod:kill_earth_slime",
+  "display": {
+    "icon": {
+      "id": "slimearisemod:pseudo_celestial_sphere"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.craft_pseudo_celestial_sphere.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.craft_pseudo_celestial_sphere.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_pseudo_celestial_sphere": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "slimearisemod:pseudo_celestial_sphere"
+          }
+        ]
+      }
+    }
+  }
+}

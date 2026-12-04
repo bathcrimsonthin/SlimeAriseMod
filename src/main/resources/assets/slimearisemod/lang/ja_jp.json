@@ -4,6 +4,7 @@
   "item.slimearisemod.witch_slime_ball": "ウィッチスライムボール",
   "item.slimearisemod.ender_slime_ball": "エンダースライムボール",
   "item.slimearisemod.wither_slime_ball": "ウィザースライムボール",
+  "item.slimearisemod.earth_slime_ball": "地球スライムボール",
 
   "item.slimearisemod.slimy_crown": "ぬるぬるした王冠",
   "item.slimearisemod.slimy_crown.tooltip": "満月の夜、湿地帯の空の下で掲げると…？",
@@ -46,6 +47,8 @@
   "advancement.slimearisemod.craft_slime_solvent.title": "粘液溶解",
   "advancement.slimearisemod.craft_slime_solvent.description": "粘液溶解液を作成する",
 
+  "item.slimearisemod.pseudo_celestial_sphere": "疑似天球",
+
   "item.slimearisemod.ender_slime_ball.tooltip.1": "跳ねるたびに加速し、生物に直撃すると位置を入れ替える",
   "item.slimearisemod.ender_slime_ball.tooltip.2": "飛行中に再使用でもう1個消費し、その場へ即座にワープ",
   "item.slimearisemod.ender_slime_ball.unsafe": "着地地点が危険なためテレポートを中断しました",
@@ -64,6 +67,11 @@
   "item.slimearisemod.mystery_lingering_potion": "謎の残留ポーション",
 
   "itemGroup.slimearisemod.slime_arise_tab": "Slime Arise",
+
+  "entity.slimearisemod.earth_slime": "地球スライム",
+  "entity.slimearisemod.earth_spike": "地殻のトゲ",
+  "entity.slimearisemod.liquid_orb": "液体塊",
+  "item.slimearisemod.earth_slime_spawn_egg": "地球スライムのスポーンエッグ",
 
   "entity.slimearisemod.blaze_slime": "ブレイズスライム",
   "entity.slimearisemod.rabbit_slime": "バニースライム",
@@ -126,5 +134,12 @@
   "advancements.slimearisemod.craft_slime_arrow.title": "跳ね返る一矢",
   "advancements.slimearisemod.craft_slime_arrow.description": "スライムの矢を作成する",
   "advancements.slimearisemod.craft_sticky_torch.title": "どこでも明かり",
-  "advancements.slimearisemod.craft_sticky_torch.description": "粘着たいまつを作成する"
+  "advancements.slimearisemod.craft_sticky_torch.description": "粘着たいまつを作成する",
+
+  "advancements.slimearisemod.kill_earth_slime.title": "星を宿すスライム",
+  "advancements.slimearisemod.kill_earth_slime.description": "地球スライムを討伐する",
+  "advancements.slimearisemod.spit_at_the_heavens.title": "天に唾する",
+  "advancements.slimearisemod.spit_at_the_heavens.description": "地球スライムに向かって矢を放ち、天球の洗礼を受ける",
+  "advancements.slimearisemod.craft_pseudo_celestial_sphere.title": "掌中の天球",
+  "advancements.slimearisemod.craft_pseudo_celestial_sphere.description": "疑似天球を作成する"
 }

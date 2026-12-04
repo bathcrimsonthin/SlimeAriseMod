@@ -199,6 +199,7 @@ public final class ModEntitySpawns {
         registerAnyLightSpawnPlacement(ModEntities.BLAZE_SLIME);
         registerNetherHybridSpawnPlacement(ModEntities.WITHER_SLIME);
         registerNetherHybridSpawnPlacement(ModEntities.ENDER_SLIME);
+        registerNetherHybridSpawnPlacement(ModEntities.EARTH_SLIME);
 
         // 2. オーバーワールドのバイオームスポーン登録
         registerOverworldBiomeSpawns(config);
@@ -254,6 +255,7 @@ public final class ModEntitySpawns {
         addScaledSpawn(targetSelector, ModEntities.RABBIT_SLIME, config.overworld.rabbitSlime);
         addScaledSpawn(targetSelector, ModEntities.BOMB_SLIME, config.overworld.bombSlime);
         addScaledSpawn(targetSelector, ModEntities.ENDER_SLIME, config.overworld.enderSlime);
+        addScaledSpawn(targetSelector, ModEntities.EARTH_SLIME, config.overworld.earthSlime);
     }
 
     private static void registerNetherBiomeSpawns(SlimeAriseConfig config) {
@@ -266,6 +268,7 @@ public final class ModEntitySpawns {
             addScaledSpawn(netherAll, ModEntities.BLAZE_SLIME, config.netherMagmaCubeLike.blazeSlime);
             addScaledSpawn(netherAll, ModEntities.WITHER_SLIME, config.netherMagmaCubeLike.witherSlime);
             addScaledSpawn(netherAll, ModEntities.ENDER_SLIME, config.netherMagmaCubeLike.enderSlime);
+            addScaledSpawn(netherAll, ModEntities.EARTH_SLIME, config.netherMagmaCubeLike.earthSlime);
             return;
         }
 
@@ -276,6 +279,7 @@ public final class ModEntitySpawns {
         addScaledSpawn(BiomeSelectors.includeByKey(Biomes.CRIMSON_FOREST), ModEntities.BLAZE_SLIME, nether.blazeSlimeCrimsonForest);
         addScaledSpawn(BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY), ModEntities.WITHER_SLIME, nether.witherSlimeSoulSandValley);
         addScaledSpawn(BiomeSelectors.includeByKey(Biomes.WARPED_FOREST), ModEntities.ENDER_SLIME, nether.enderSlimeWarpedForest);
+        addScaledSpawn(BiomeSelectors.foundInTheNether(), ModEntities.EARTH_SLIME, nether.earthSlimeNether);
     }
 
     private static Set<ResourceKey<Biome>> parseBiomeKeys(List<String> idStrings) {
@@ -328,7 +332,8 @@ public final class ModEntitySpawns {
                 ModEntities.BOMB_SLIME,
                 ModEntities.BLAZE_SLIME,
                 ModEntities.WITHER_SLIME,
-                ModEntities.ENDER_SLIME
+                ModEntities.ENDER_SLIME,
+                ModEntities.EARTH_SLIME
         );
     }
 

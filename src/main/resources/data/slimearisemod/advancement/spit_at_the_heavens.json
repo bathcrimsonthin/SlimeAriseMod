@@ -1,0 +1,23 @@
+{
+  "parent": "slimearisemod:kill_earth_slime",
+  "display": {
+    "icon": {
+      "id": "minecraft:arrow"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.spit_at_the_heavens.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.spit_at_the_heavens.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "shot_earth_slime": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

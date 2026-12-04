@@ -19,7 +19,11 @@
 		"SlimeStackBehaviorMixin$MobStackMixin",
 		"SlimeStackBehaviorMixin$LivingEntityStackMixin",
 		"MobAllyTargetMixin",
-		"PufferfishRiderMixin"
+		"PufferfishRiderMixin",
+		"ProjectileImpactMixin",
+		"ThrownPotionMixin",
+		"WitherSkullMixin",
+		"AbstractHurtingProjectileMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
