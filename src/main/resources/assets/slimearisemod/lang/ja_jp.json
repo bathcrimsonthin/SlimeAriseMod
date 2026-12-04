@@ -73,6 +73,9 @@
   "entity.slimearisemod.liquid_orb": "液体塊",
   "item.slimearisemod.earth_slime_spawn_egg": "地球スライムのスポーンエッグ",
 
+  "entity.slimearisemod.end_crystal_slime": "エンドクリスタルスライム",
+  "item.slimearisemod.end_crystal_slime_spawn_egg": "エンドクリスタルスライムのスポーンエッグ",
+
   "entity.slimearisemod.blaze_slime": "ブレイズスライム",
   "entity.slimearisemod.rabbit_slime": "バニースライム",
   "entity.slimearisemod.bomb_slime": "ボムスライム",
@@ -141,5 +144,8 @@
   "advancements.slimearisemod.spit_at_the_heavens.title": "天に唾する",
   "advancements.slimearisemod.spit_at_the_heavens.description": "地球スライムに向かって矢を放ち、天球の洗礼を受ける",
   "advancements.slimearisemod.craft_pseudo_celestial_sphere.title": "掌中の天球",
-  "advancements.slimearisemod.craft_pseudo_celestial_sphere.description": "疑似天球を作成する"
+  "advancements.slimearisemod.craft_pseudo_celestial_sphere.description": "疑似天球を作成する",
+
+  "advancements.slimearisemod.healed_by_end_crystal_slime.title": "クリスタルの恩恵",
+  "advancements.slimearisemod.healed_by_end_crystal_slime.description": "エンドクリスタルスライムから回復を受ける"
 }

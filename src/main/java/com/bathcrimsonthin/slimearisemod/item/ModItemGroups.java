@@ -43,6 +43,7 @@ public class ModItemGroups {
                         output.accept(ModItems.STONECUTTER_SLIME_SPAWN_EGG);
                         output.accept(ModItems.WITHER_SLIME_SPAWN_EGG);
                         output.accept(ModItems.EARTH_SLIME_SPAWN_EGG);
+                        output.accept(ModItems.END_CRYSTAL_SLIME_SPAWN_EGG);
                         output.accept(ModItems.KING_SLIME_SPAWN_EGG);
                     })
                     .build()

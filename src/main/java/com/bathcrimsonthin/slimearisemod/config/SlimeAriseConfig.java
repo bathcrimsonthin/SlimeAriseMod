@@ -96,6 +96,9 @@ public class SlimeAriseConfig {
         /** エンダースライムがブロックを持ち去り・設置するか */
         public boolean allowEnderSlimeBlockGriefing = true;
 
+        /** エンドクリスタルスライムの爆発が地形（ブロック）を破壊するか */
+        public boolean allowEndCrystalSlimeBlockGriefing = true;
+
         public String _comment_pufferfishAttackMode = "pufferfishSlimeAttackMode: INDISCRIMINATE / EXCLUDE_EXPLOSIVE / NO_MOBS";
         /** フグスライムの対モブ攻撃モード */
         public PufferfishSlimeAttackMode pufferfishSlimeAttackMode = PufferfishSlimeAttackMode.EXCLUDE_EXPLOSIVE;
@@ -135,13 +138,13 @@ public class SlimeAriseConfig {
 
     public static class OverworldSpawns {
         public SpawnEntry vanillaSlime = new SpawnEntry(100, 4, 4);
-        public SpawnEntry witchSlime = new SpawnEntry(60, 4, 4);
+        public SpawnEntry witchSlime = new SpawnEntry(40, 4, 4);
         public SpawnEntry stonecutterSlime = new SpawnEntry(60, 4, 4);
         public SpawnEntry pufferfishSlime = new SpawnEntry(60, 4, 4);
         public SpawnEntry rabbitSlime = new SpawnEntry(60, 4, 4);
         public SpawnEntry bombSlime = new SpawnEntry(60, 4, 4);
-        public SpawnEntry enderSlime = new SpawnEntry(60, 4, 4);
-        public SpawnEntry earthSlime = new SpawnEntry(8, 1, 2);
+        public SpawnEntry enderSlime = new SpawnEntry(40, 4, 4);
+        public SpawnEntry earthSlime = new SpawnEntry(40, 1, 2);
     }
 
     public static class NetherBiomeSpawns {
@@ -164,6 +167,7 @@ public class SlimeAriseConfig {
 
     public static class EndSpawns {
         public SpawnEntry enderSlime = new SpawnEntry(10, 4, 4);
+        public SpawnEntry endCrystalSlime = new SpawnEntry(15, 1, 2);
     }
 
     // --- 読み込み・保存・バリデーション ---
@@ -233,10 +237,10 @@ public class SlimeAriseConfig {
         if (behavior.pufferfishSlimeAttackMode == null) {
             behavior.pufferfishSlimeAttackMode = PufferfishSlimeAttackMode.EXCLUDE_EXPLOSIVE;
         }
-        behavior.earthSlimeSkyfallDelayTicks = Math.max(10, Math.min(200, behavior.earthSlimeSkyfallDelayTicks));
+        behavior.earthSlimeSkyfallDelayTicks = Math.max(8, Math.min(200, behavior.earthSlimeSkyfallDelayTicks));
 
         if (overworld == null) overworld = new OverworldSpawns();
-        if (overworld.earthSlime == null) overworld.earthSlime = new SpawnEntry(8, 1, 2);
+        if (overworld.earthSlime == null) overworld.earthSlime = new SpawnEntry(40, 1, 2);
 
         if (netherBiomeAndFortress == null) netherBiomeAndFortress = new NetherBiomeSpawns();
         if (netherBiomeAndFortress.earthSlimeNether == null) netherBiomeAndFortress.earthSlimeNether = new SpawnEntry(4, 1, 2);
@@ -245,5 +249,7 @@ public class SlimeAriseConfig {
         if (netherMagmaCubeLike.earthSlime == null) netherMagmaCubeLike.earthSlime = new SpawnEntry(3, 1, 2);
 
         if (end == null) end = new EndSpawns();
+        if (end.enderSlime == null) end.enderSlime = new SpawnEntry(10, 4, 4);
+        if (end.endCrystalSlime == null) end.endCrystalSlime = new SpawnEntry(15, 1, 2);
     }
 }

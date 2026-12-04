@@ -122,7 +122,7 @@ public final class ModEntitySpawns {
     }
 
     /**
-     * ネザー暗所系スライム（WitherSlime, EnderSlime）の判定（ネザーモードに応じて分岐）
+     * ネザー暗所系スライム（WitherSlime, EnderSlime, EarthSlime）の判定（ネザーモードに応じて分岐）
      */
     public static boolean checkNetherDarkOrMagmaSlimeRules(EntityType<? extends Slime> type,
                                                            ServerLevelAccessor level,
@@ -142,7 +142,7 @@ public final class ModEntitySpawns {
     }
 
     /**
-     * 明るさ不問のスライム用スポーン判定（ブレイズスライム / マグマキューブ準拠モード用）
+     * 明るさ不問のスライム用スポーン判定（ブレイズスライム / エンドクリスタルスライム / マグマキューブ準拠モード用）
      */
     public static boolean checkSlimeAnyLightSpawnRules(EntityType<? extends Slime> type,
                                                        ServerLevelAccessor level,
@@ -197,6 +197,7 @@ public final class ModEntitySpawns {
         registerOverworldSpawnPlacement(ModEntities.BOMB_SLIME);
 
         registerAnyLightSpawnPlacement(ModEntities.BLAZE_SLIME);
+        registerAnyLightSpawnPlacement(ModEntities.END_CRYSTAL_SLIME);
         registerNetherHybridSpawnPlacement(ModEntities.WITHER_SLIME);
         registerNetherHybridSpawnPlacement(ModEntities.ENDER_SLIME);
         registerNetherHybridSpawnPlacement(ModEntities.EARTH_SLIME);
@@ -207,9 +208,11 @@ public final class ModEntitySpawns {
         // 3. ネザーのバイオームスポーン登録
         registerNetherBiomeSpawns(config);
 
-        // 4. エンドのバイオームスポーン登録
+        // 4. エンドのバイオームスポーン登録（エンド全域）
         if (config.endSpawnMode == SlimeAriseConfig.EndSpawnMode.ENABLED) {
-            addScaledSpawn(BiomeSelectors.foundInTheEnd(), ModEntities.ENDER_SLIME, config.end.enderSlime);
+            Predicate<BiomeSelectionContext> endAll = BiomeSelectors.foundInTheEnd();
+            addScaledSpawn(endAll, ModEntities.ENDER_SLIME, config.end.enderSlime);
+            addScaledSpawn(endAll, ModEntities.END_CRYSTAL_SLIME, config.end.endCrystalSlime);
         }
     }
 
@@ -333,7 +336,8 @@ public final class ModEntitySpawns {
                 ModEntities.BLAZE_SLIME,
                 ModEntities.WITHER_SLIME,
                 ModEntities.ENDER_SLIME,
-                ModEntities.EARTH_SLIME
+                ModEntities.EARTH_SLIME,
+                ModEntities.END_CRYSTAL_SLIME
         );
     }
 
@@ -394,7 +398,6 @@ public final class ModEntitySpawns {
         int stackSize = Math.max(1, stackConfig.stackSlimeSize);
         double extraChance = stackConfig.additionalStackChance != null ? stackConfig.additionalStackChance : 0.15D;
 
-        // 最低段数(minCount)から開始し、1段増えるごとに additionalStackChance の確率で段数を増やす
         int desiredCount = minCount;
         while (desiredCount < maxCount && random.nextDouble() < extraChance) {
             desiredCount++;
@@ -409,7 +412,6 @@ public final class ModEntitySpawns {
         boolean baseIsTopOnly = isTopOnlySlimeType(baseSlime.getType());
         double stepHeight = 0.52D * stackSize;
 
-        // 下段（0 ～ actualCount - 2）に配置する「頭が平らなスライム」の種類を先に抽選
         List<EntityType<? extends Slime>> lowerTypes = new ArrayList<>();
         if (!baseIsTopOnly) {
             lowerTypes.add(baseSlime.getType());
@@ -427,7 +429,6 @@ public final class ModEntitySpawns {
         IS_BUILDING_STACK.set(true);
         try {
             if (!baseIsTopOnly) {
-                // ケース1: baseSlime が頭が平らなスライム -> baseSlime を最下段にし、上に積む
                 baseSlime.setSize(stackSize, true);
                 Slime currentVehicle = baseSlime;
 
@@ -461,7 +462,6 @@ public final class ModEntitySpawns {
                     topSlime.startRiding(currentVehicle, true);
                 }
             } else {
-                // ケース2: baseSlime 自体が Witch / Stonecutter / Rabbit -> 下段を新規生成して先にワールドへ追加し、baseSlime を最上段に乗せる
                 double baseX = baseSlime.getX();
                 double baseY = baseSlime.getY();
                 double baseZ = baseSlime.getZ();
@@ -485,7 +485,6 @@ public final class ModEntitySpawns {
                     currentVehicle = lowerSlime;
                 }
 
-                // クライアントへの騎乗パケット同期がずれないよう、必ず先に下段をワールドへ登録してから ride する
                 for (Slime lowerSlime : createdLowerSlimes) {
                     serverLevel.addFreshEntity(lowerSlime);
                 }

@@ -1,5 +1,6 @@
 package com.bathcrimsonthin.slimearisemod;
 
+import com.bathcrimsonthin.slimearisemod.advancement.ModCriteria;
 import com.bathcrimsonthin.slimearisemod.advancement.ModCriteriaTriggers;
 import com.bathcrimsonthin.slimearisemod.block.ModBlocks;
 import com.bathcrimsonthin.slimearisemod.config.SlimeAriseConfig;
@@ -49,6 +50,7 @@ public class SlimeAriseMod implements ModInitializer {
 		ModCriteriaTriggers.registerTriggers();
 		SkyfallLinkManager.register();
 		PseudoCelestialSphereItem.registerEvents();
+		ModCriteria.registerModCriteria();
 	}
 
 }

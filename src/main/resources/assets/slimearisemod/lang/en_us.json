@@ -73,6 +73,9 @@
   "entity.slimearisemod.liquid_orb": "Liquid Orb",
   "item.slimearisemod.earth_slime_spawn_egg": "Earth Slime Spawn Egg",
 
+  "entity.slimearisemod.end_crystal_slime": "End Crystal Slime",
+  "item.slimearisemod.end_crystal_slime_spawn_egg": "End Crystal Slime Spawn Egg",
+
   "entity.slimearisemod.blaze_slime": "Blaze Slime",
   "entity.slimearisemod.rabbit_slime": "Rabbit Slime",
   "entity.slimearisemod.bomb_slime": "Bomb Slime",
@@ -141,5 +144,8 @@
   "advancements.slimearisemod.spit_at_the_heavens.title": "Spit at the Heavens",
   "advancements.slimearisemod.spit_at_the_heavens.description": "Shoot an arrow at an Earth Slime and witness it fall from the sky",
   "advancements.slimearisemod.craft_pseudo_celestial_sphere.title": "Celestial Sphere in Hand",
-  "advancements.slimearisemod.craft_pseudo_celestial_sphere.description": "Craft a Pseudo-Celestial Sphere"
+  "advancements.slimearisemod.craft_pseudo_celestial_sphere.description": "Craft a Pseudo-Celestial Sphere",
+
+  "advancements.slimearisemod.healed_by_end_crystal_slime.title": "Crystal's Blessing",
+  "advancements.slimearisemod.healed_by_end_crystal_slime.description": "Receive healing from an End Crystal Slime"
 }

@@ -191,6 +191,14 @@ public class ModItems {
                     new Item.Properties())
     );
 
+    public static final Item END_CRYSTAL_SLIME_SPAWN_EGG = registerItem(
+            "end_crystal_slime_spawn_egg",
+            new SpawnEggItem(ModEntities.END_CRYSTAL_SLIME,
+                    0x6E7378, // 鉄グレー
+                    0xD946EF, // エンドクリスタルのマゼンタ
+                    new Item.Properties())
+    );
+
     // 初期化メソッド(onInitializeから呼ぶ)
     public static void registerModItems() {
         SlimeAriseMod.LOGGER.info("Registering Mod Items for " + SlimeAriseMod.MOD_ID);

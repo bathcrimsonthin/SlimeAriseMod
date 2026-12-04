@@ -223,6 +223,17 @@ public class ModEntities {
                     .build()
     );
 
+    public static final EntityType<EndCrystalSlimeEntity> END_CRYSTAL_SLIME = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "end_crystal_slime"),
+            EntityType.Builder.of(EndCrystalSlimeEntity::new, MobCategory.MONSTER)
+                    .sized(0.5202F, 0.5202F)
+                    .eyeHeight(0.325F)
+                    .spawnDimensionsScale(4.0F)
+                    .clientTrackingRange(10)
+                    .build("end_crystal_slime")
+    );
+
     public static void registerModEntities() {
         SlimeAriseMod.LOGGER.info("Registering Mod Entities for " + SlimeAriseMod.MOD_ID);
 
@@ -237,5 +248,6 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(WITHER_SLIME, WitherSlimeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(KING_SLIME, KingSlimeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EARTH_SLIME, EarthSlimeEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ModEntities.END_CRYSTAL_SLIME, EndCrystalSlimeEntity.createAttributes());
     }
 }

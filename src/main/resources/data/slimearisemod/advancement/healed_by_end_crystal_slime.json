@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:end/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_crystal"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.healed_by_end_crystal_slime.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.healed_by_end_crystal_slime.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "healed_by_slime": {
+      "trigger": "slimearisemod:healed_by_end_crystal_slime"
+    }
+  },
+  "requirements": [
+    [
+      "healed_by_slime"
+    ]
+  ]
+}
