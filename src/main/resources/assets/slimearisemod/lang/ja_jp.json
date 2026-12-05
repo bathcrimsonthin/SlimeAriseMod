@@ -54,6 +54,13 @@
   "item.slimearisemod.ender_slime_ball.unsafe": "着地地点が危険なためテレポートを中断しました",
   "item.slimearisemod.slime_arrow.tooltip": "壁や床でバウンドすると周囲の敵を自動追尾し、威力と鈍足が強化される",
 
+  "entity.slimearisemod.cloud_slime": "雲スライム",
+  "item.slimearisemod.cloud_slime_spawn_egg": "雲スライムのスポーンエッグ","item.slimearisemod.cloud_slime_ball": "雲スライムボール",
+  "block.slimearisemod.cloud_slime_block": "雲スライムブロック",
+  "entity.slimearisemod.thrown_cloud_slime_ball": "投げられた雲スライムボール",
+  "entity.slimearisemod.mini_slime_rain_cloud": "小さなスライム雨雲",
+  "entity.slimearisemod.rising_cloud_slime": "浮上する雲スライムブロック",
+
   "item.slimearisemod.blaze_slime_spawn_egg": "ブレイズスライムのスポーンエッグ",
   "item.slimearisemod.rabbit_slime_spawn_egg": "バニースライムのスポーンエッグ",
   "item.slimearisemod.bomb_slime_spawn_egg": "ボムスライムのスポーンエッグ",
@@ -147,5 +154,12 @@
   "advancements.slimearisemod.craft_pseudo_celestial_sphere.description": "疑似天球を作成する",
 
   "advancements.slimearisemod.healed_by_end_crystal_slime.title": "クリスタルの恩恵",
-  "advancements.slimearisemod.healed_by_end_crystal_slime.description": "エンドクリスタルスライムから回復を受ける"
+  "advancements.slimearisemod.healed_by_end_crystal_slime.description": "エンドクリスタルスライムから回復を受ける",
+
+  "advancements.slimearisemod.kill_cloud_slime.title": "雨雲払い",
+  "advancements.slimearisemod.kill_cloud_slime.description": "雲スライムを倒す",
+  "advancements.slimearisemod.use_cloud_slime_ball.title": "ポケットサイズの積乱雲",
+  "advancements.slimearisemod.use_cloud_slime_ball.description": "雲スライムボールを投げて使う",
+  "advancements.slimearisemod.craft_cloud_slime_block.title": "空へ昇る弾力",
+  "advancements.slimearisemod.craft_cloud_slime_block.description": "雲スライムブロックをクラフトする"
 }

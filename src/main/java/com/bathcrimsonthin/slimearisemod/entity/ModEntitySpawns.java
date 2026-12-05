@@ -195,6 +195,7 @@ public final class ModEntitySpawns {
         registerOverworldSpawnPlacement(ModEntities.PUFFERFISH_SLIME);
         registerOverworldSpawnPlacement(ModEntities.RABBIT_SLIME);
         registerOverworldSpawnPlacement(ModEntities.BOMB_SLIME);
+        registerOverworldSpawnPlacement(ModEntities.CLOUD_SLIME);
 
         registerAnyLightSpawnPlacement(ModEntities.BLAZE_SLIME);
         registerAnyLightSpawnPlacement(ModEntities.END_CRYSTAL_SLIME);
@@ -243,7 +244,7 @@ public final class ModEntitySpawns {
         SlimeAriseConfig.SpawnEntry vanillaEntry = config.overworld.vanillaSlime;
         if (vanillaEntry != null && vanillaEntry.weight > 0) {
             int vanillaWeight = (config.overworldSpawnMode == SlimeAriseConfig.OverworldSpawnMode.VANILLA)
-                    ? vanillaEntry.weight
+                    ? Math.max(100, vanillaEntry.weight)
                     : scaleWeight(vanillaEntry.weight);
             if (vanillaWeight > 0) {
                 int min = Math.max(1, vanillaEntry.minGroupSize);
@@ -259,6 +260,7 @@ public final class ModEntitySpawns {
         addScaledSpawn(targetSelector, ModEntities.BOMB_SLIME, config.overworld.bombSlime);
         addScaledSpawn(targetSelector, ModEntities.ENDER_SLIME, config.overworld.enderSlime);
         addScaledSpawn(targetSelector, ModEntities.EARTH_SLIME, config.overworld.earthSlime);
+        addScaledSpawn(targetSelector, ModEntities.CLOUD_SLIME, config.overworld.cloudSlime);
     }
 
     private static void registerNetherBiomeSpawns(SlimeAriseConfig config) {
@@ -275,7 +277,7 @@ public final class ModEntitySpawns {
             return;
         }
 
-        // BIOME_AND_FORTRESS（デフォルト・現状維持）
+        // BIOME_AND_FORTRESS（デフォルト）
         SlimeAriseConfig.NetherBiomeSpawns nether = config.netherBiomeAndFortress;
         addScaledSpawn(BiomeSelectors.includeByKey(Biomes.NETHER_WASTES), ModEntities.BLAZE_SLIME, nether.blazeSlimeNetherWastes);
         addScaledSpawn(BiomeSelectors.includeByKey(Biomes.BASALT_DELTAS), ModEntities.BLAZE_SLIME, nether.blazeSlimeBasaltDeltas);
@@ -396,7 +398,7 @@ public final class ModEntitySpawns {
         int minCount = Math.max(2, stackConfig.minStackCount);
         int maxCount = Math.max(minCount, stackConfig.maxStackCount);
         int stackSize = Math.max(1, stackConfig.stackSlimeSize);
-        double extraChance = stackConfig.additionalStackChance != null ? stackConfig.additionalStackChance : 0.15D;
+        double extraChance = stackConfig.additionalStackChance != null ? stackConfig.additionalStackChance : 0.22D;
 
         int desiredCount = minCount;
         while (desiredCount < maxCount && random.nextDouble() < extraChance) {

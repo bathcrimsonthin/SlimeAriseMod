@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "slimearisemod:block/cloud_slime_block"
+    },
+    "powered=true": {
+      "model": "slimearisemod:block/cloud_slime_block_powered"
+    }
+  }
+}

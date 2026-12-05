@@ -4,6 +4,7 @@ import com.bathcrimsonthin.slimearisemod.SlimeAriseMod;
 import com.bathcrimsonthin.slimearisemod.block.ModBlocks;
 import com.bathcrimsonthin.slimearisemod.client.model.*;
 import com.bathcrimsonthin.slimearisemod.client.particle.BlazeSlimeParticle;
+import com.bathcrimsonthin.slimearisemod.client.particle.SlimeRainParticle;
 import com.bathcrimsonthin.slimearisemod.client.renderer.*;
 import com.bathcrimsonthin.slimearisemod.entity.ModEntities;
 import com.bathcrimsonthin.slimearisemod.item.ModItems;
@@ -26,6 +27,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -83,12 +85,17 @@ public class SlimeAriseModClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.SHOCKWAVE_BLOCK, ShockwaveBlockRenderer::new);
 		EntityRendererRegistry.register(ModEntities.EARTH_SLIME_BALL_PROJECTILE, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(ModEntities.END_CRYSTAL_SLIME, EndCrystalSlimeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CLOUD_SLIME, CloudSlimeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.THROWN_CLOUD_SLIME_BALL, ThrownItemRenderer::new);
+		EntityRendererRegistry.register(ModEntities.MINI_SLIME_RAIN_CLOUD, MiniSlimeRainCloudRenderer::new);
+		EntityRendererRegistry.register(ModEntities.RISING_CLOUD_SLIME, RisingCloudSlimeRenderer::new);
 
 		// パーティクルのファクトリ登録
 		ParticleFactoryRegistry.getInstance().register(
 				ModParticles.BLAZE_SLIME_PARTICLE,
 				new BlazeSlimeParticle.Provider()
 		);
+		ParticleFactoryRegistry.getInstance().register(ModParticles.SLIME_RAIN, SlimeRainParticle.Provider::new);
 
 		// モデルのレイヤー登録
 		EntityModelLayerRegistry.registerModelLayer(ModModelLayers.RABBIT_SLIME, RabbitSlimeModel::createInnerBodyLayer);
@@ -111,6 +118,7 @@ public class SlimeAriseModClient implements ClientModInitializer {
 		// 粘着たいまつの炎・透過部分を正しく描画する
 		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.STICKY_TORCH, RenderType.cutout());
 		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SLIME_CUSHION, RenderType.translucent());
+		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CLOUD_SLIME_BLOCK, RenderType.translucent());
 
 		// 疑似天球を構えたとき(blocking)にモデル位置・角度が切り替わるように登録
 		ItemProperties.register(

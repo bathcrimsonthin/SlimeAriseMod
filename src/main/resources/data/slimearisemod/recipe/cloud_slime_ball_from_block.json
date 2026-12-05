@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slimearisemod:cloud_slime_block"
+    }
+  ],
+  "result": {
+    "id": "slimearisemod:cloud_slime_ball",
+    "count": 9
+  }
+}

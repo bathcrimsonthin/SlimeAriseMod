@@ -199,6 +199,22 @@ public class ModItems {
                     new Item.Properties())
     );
 
+    public static final Item CLOUD_SLIME_SPAWN_EGG = registerItem(
+            "cloud_slime_spawn_egg",
+            new SpawnEggItem(ModEntities.CLOUD_SLIME,
+                    0xC4E3BA, // ベース：淡い緑
+                    0xFFFFFF, // 斑点：純白の雲
+                    new Item.Properties())
+    );
+
+    public static final Item CLOUD_SLIME_BALL = registerItem("cloud_slime_ball",
+            new CloudSlimeBallItem(new Item.Properties()));
+
+    public static final Item CLOUD_SLIME_BLOCK = registerItem(
+            "cloud_slime_block",
+            new BlockItem(ModBlocks.CLOUD_SLIME_BLOCK, new Item.Properties())
+    );
+
     // 初期化メソッド(onInitializeから呼ぶ)
     public static void registerModItems() {
         SlimeAriseMod.LOGGER.info("Registering Mod Items for " + SlimeAriseMod.MOD_ID);

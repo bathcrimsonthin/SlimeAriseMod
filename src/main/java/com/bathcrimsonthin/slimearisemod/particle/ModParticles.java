@@ -11,6 +11,12 @@ public class ModParticles {
 
     public static final SimpleParticleType BLAZE_SLIME_PARTICLE = FabricParticleTypes.simple();
 
+    public static final SimpleParticleType SLIME_RAIN = Registry.register(
+            BuiltInRegistries.PARTICLE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "slime_rain"),
+            FabricParticleTypes.simple()
+    );
+
     public static void registerModParticles() {
         Registry.register(
                 BuiltInRegistries.PARTICLE_TYPE,

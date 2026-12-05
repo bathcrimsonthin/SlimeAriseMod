@@ -81,8 +81,8 @@ public class SlimeAriseConfig {
     public StackingSettings stacking = new StackingSettings();
 
     public static class StackingSettings {
-        public double stackSpawnChance = 0.08D;
-        public Double additionalStackChance = 0.15D;
+        public double stackSpawnChance = 0.15D;
+        public Double additionalStackChance = 0.22D;
         public int minStackCount = 2;
         public int maxStackCount = 3;
         public int stackSlimeSize = 2;
@@ -137,37 +137,41 @@ public class SlimeAriseConfig {
     }
 
     public static class OverworldSpawns {
-        public SpawnEntry vanillaSlime = new SpawnEntry(100, 4, 4);
-        public SpawnEntry witchSlime = new SpawnEntry(40, 4, 4);
-        public SpawnEntry stonecutterSlime = new SpawnEntry(60, 4, 4);
-        public SpawnEntry pufferfishSlime = new SpawnEntry(60, 4, 4);
-        public SpawnEntry rabbitSlime = new SpawnEntry(60, 4, 4);
-        public SpawnEntry bombSlime = new SpawnEntry(60, 4, 4);
-        public SpawnEntry enderSlime = new SpawnEntry(40, 4, 4);
-        public SpawnEntry earthSlime = new SpawnEntry(40, 1, 2);
+        // 基本スライム群：均等な重み(70)で2〜5匹のグループとして出現
+        public SpawnEntry vanillaSlime = new SpawnEntry(70, 2, 5);
+        public SpawnEntry stonecutterSlime = new SpawnEntry(70, 2, 5);
+        public SpawnEntry pufferfishSlime = new SpawnEntry(70, 2, 5);
+        public SpawnEntry rabbitSlime = new SpawnEntry(70, 2, 5);
+        public SpawnEntry bombSlime = new SpawnEntry(70, 2, 5);
+        public SpawnEntry cloudSlime = new SpawnEntry(70, 2, 5);
+
+        // ややレア枠：重み(35)で2〜4匹のグループとして出現
+        public SpawnEntry witchSlime = new SpawnEntry(35, 2, 4);
+        public SpawnEntry enderSlime = new SpawnEntry(35, 2, 4);
+        public SpawnEntry earthSlime = new SpawnEntry(35, 2, 4);
     }
 
     public static class NetherBiomeSpawns {
-        public SpawnEntry blazeSlimeNetherWastes = new SpawnEntry(35, 2, 3);
-        public SpawnEntry blazeSlimeBasaltDeltas = new SpawnEntry(35, 2, 3);
-        public SpawnEntry blazeSlimeCrimsonForest = new SpawnEntry(10, 2, 3);
-        public SpawnEntry blazeSlimeFortress = new SpawnEntry(10, 2, 3);
+        public SpawnEntry blazeSlimeNetherWastes = new SpawnEntry(35, 2, 4);
+        public SpawnEntry blazeSlimeBasaltDeltas = new SpawnEntry(35, 2, 4);
+        public SpawnEntry blazeSlimeCrimsonForest = new SpawnEntry(12, 2, 3);
+        public SpawnEntry blazeSlimeFortress = new SpawnEntry(12, 2, 3);
         public SpawnEntry witherSlimeSoulSandValley = new SpawnEntry(30, 2, 4);
-        public SpawnEntry witherSlimeFortress = new SpawnEntry(10, 2, 4);
-        public SpawnEntry enderSlimeWarpedForest = new SpawnEntry(1, 4, 4);
-        public SpawnEntry earthSlimeNether = new SpawnEntry(4, 1, 2);
+        public SpawnEntry witherSlimeFortress = new SpawnEntry(12, 2, 4);
+        public SpawnEntry enderSlimeWarpedForest = new SpawnEntry(3, 2, 4);
+        public SpawnEntry earthSlimeNether = new SpawnEntry(5, 1, 3);
     }
 
     public static class NetherMagmaCubeLikeSpawns {
-        public SpawnEntry blazeSlime = new SpawnEntry(15, 2, 4);
-        public SpawnEntry witherSlime = new SpawnEntry(10, 2, 4);
-        public SpawnEntry enderSlime = new SpawnEntry(5, 2, 4);
-        public SpawnEntry earthSlime = new SpawnEntry(3, 1, 2);
+        public SpawnEntry blazeSlime = new SpawnEntry(18, 2, 4);
+        public SpawnEntry witherSlime = new SpawnEntry(12, 2, 4);
+        public SpawnEntry enderSlime = new SpawnEntry(6, 2, 4);
+        public SpawnEntry earthSlime = new SpawnEntry(4, 1, 3);
     }
 
     public static class EndSpawns {
-        public SpawnEntry enderSlime = new SpawnEntry(10, 4, 4);
-        public SpawnEntry endCrystalSlime = new SpawnEntry(15, 1, 2);
+        public SpawnEntry enderSlime = new SpawnEntry(12, 3, 5);
+        public SpawnEntry endCrystalSlime = new SpawnEntry(15, 2, 3);
     }
 
     // --- 読み込み・保存・バリデーション ---
@@ -226,7 +230,7 @@ public class SlimeAriseConfig {
         if (stacking == null) stacking = new StackingSettings();
         stacking.stackSpawnChance = Math.max(0.0D, Math.min(1.0D, stacking.stackSpawnChance));
         if (stacking.additionalStackChance == null) {
-            stacking.additionalStackChance = 0.15D;
+            stacking.additionalStackChance = 0.22D;
         }
         stacking.additionalStackChance = Math.max(0.0D, Math.min(1.0D, stacking.additionalStackChance));
         stacking.minStackCount = Math.max(2, stacking.minStackCount);
@@ -240,16 +244,17 @@ public class SlimeAriseConfig {
         behavior.earthSlimeSkyfallDelayTicks = Math.max(8, Math.min(200, behavior.earthSlimeSkyfallDelayTicks));
 
         if (overworld == null) overworld = new OverworldSpawns();
-        if (overworld.earthSlime == null) overworld.earthSlime = new SpawnEntry(40, 1, 2);
+        if (overworld.earthSlime == null) overworld.earthSlime = new SpawnEntry(35, 2, 4);
+        if (overworld.cloudSlime == null) overworld.cloudSlime = new SpawnEntry(70, 2, 5);
 
         if (netherBiomeAndFortress == null) netherBiomeAndFortress = new NetherBiomeSpawns();
-        if (netherBiomeAndFortress.earthSlimeNether == null) netherBiomeAndFortress.earthSlimeNether = new SpawnEntry(4, 1, 2);
+        if (netherBiomeAndFortress.earthSlimeNether == null) netherBiomeAndFortress.earthSlimeNether = new SpawnEntry(5, 1, 3);
 
         if (netherMagmaCubeLike == null) netherMagmaCubeLike = new NetherMagmaCubeLikeSpawns();
-        if (netherMagmaCubeLike.earthSlime == null) netherMagmaCubeLike.earthSlime = new SpawnEntry(3, 1, 2);
+        if (netherMagmaCubeLike.earthSlime == null) netherMagmaCubeLike.earthSlime = new SpawnEntry(4, 1, 3);
 
         if (end == null) end = new EndSpawns();
-        if (end.enderSlime == null) end.enderSlime = new SpawnEntry(10, 4, 4);
-        if (end.endCrystalSlime == null) end.endCrystalSlime = new SpawnEntry(15, 1, 2);
+        if (end.enderSlime == null) end.enderSlime = new SpawnEntry(12, 3, 5);
+        if (end.endCrystalSlime == null) end.endCrystalSlime = new SpawnEntry(15, 2, 3);
     }
 }

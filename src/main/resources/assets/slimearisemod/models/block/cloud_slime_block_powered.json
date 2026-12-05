@@ -1,0 +1,6 @@
+{
+  "parent": "slimearisemod:block/cloud_slime_block",
+  "textures": {
+    "inner": "slimearisemod:block/cloud_slime_inner_powered"
+  }
+}

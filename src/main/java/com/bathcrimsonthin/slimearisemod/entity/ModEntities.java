@@ -7,7 +7,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.monster.Slime;
 
 public class ModEntities {
 
@@ -62,7 +61,7 @@ public class ModEntities {
             EntityType.Builder.of(EnderSlimeEntity::new, MobCategory.MONSTER)
                     .sized(0.5202F, 1.0404F)       // 横幅 0.5202F, 高さ 1.0404F (縦2倍)
                     .eyeHeight(0.845F)              // 上部の目の位置に合わせた視線高さ
-                    .spawnDimensionsScale(4.0F)     // 24.0F → 4.0F に修正（Size 4 スポーン時の当たり判定倍率）
+                    .spawnDimensionsScale(4.0F)     // Size 4 スポーン時の当たり判定倍率
                     .clientTrackingRange(10)        // クライアント同期の追跡距離
                     .build("ender_slime")
     );
@@ -234,6 +233,47 @@ public class ModEntities {
                     .build("end_crystal_slime")
     );
 
+    public static final EntityType<CloudSlimeEntity> CLOUD_SLIME = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "cloud_slime"),
+            EntityType.Builder.of(CloudSlimeEntity::new, MobCategory.MONSTER)
+                    .sized(0.5202F * 2.2F, 0.5202F * 0.62F)
+                    .eyeHeight(0.20F)
+                    .spawnDimensionsScale(4.0F)
+                    .clientTrackingRange(10)
+                    .build("cloud_slime")
+    );
+
+    public static final EntityType<ThrownCloudSlimeBallEntity> THROWN_CLOUD_SLIME_BALL = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "thrown_cloud_slime_ball"),
+            EntityType.Builder.<ThrownCloudSlimeBallEntity>of(ThrownCloudSlimeBallEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build()
+    );
+
+    public static final EntityType<MiniSlimeRainCloudEntity> MINI_SLIME_RAIN_CLOUD = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "mini_slime_rain_cloud"),
+            EntityType.Builder.<MiniSlimeRainCloudEntity>of(MiniSlimeRainCloudEntity::new, MobCategory.MISC)
+                    .sized(1.0F, 0.35F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build()
+    );
+
+    public static final EntityType<RisingCloudSlimeEntity> RISING_CLOUD_SLIME = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "rising_cloud_slime"),
+            EntityType.Builder.<RisingCloudSlimeEntity>of(RisingCloudSlimeEntity::new, MobCategory.MISC)
+                    .sized(0.98F, 0.98F)
+                    .clientTrackingRange(10)
+                    .updateInterval(1)
+                    .build()
+    );
+
     public static void registerModEntities() {
         SlimeAriseMod.LOGGER.info("Registering Mod Entities for " + SlimeAriseMod.MOD_ID);
 
@@ -248,6 +288,7 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(WITHER_SLIME, WitherSlimeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(KING_SLIME, KingSlimeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EARTH_SLIME, EarthSlimeEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(ModEntities.END_CRYSTAL_SLIME, EndCrystalSlimeEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(END_CRYSTAL_SLIME, EndCrystalSlimeEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(CLOUD_SLIME, CloudSlimeEntity.createAttributes());
     }
 }

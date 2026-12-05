@@ -1,0 +1,33 @@
+{
+  "parent": "slimearisemod:kill_cloud_slime",
+  "display": {
+    "icon": {
+      "id": "slimearisemod:cloud_slime_ball"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.use_cloud_slime_ball.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.use_cloud_slime_ball.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "used_cloud_slime_ball": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "slimearisemod:cloud_slime_ball"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "used_cloud_slime_ball"
+    ]
+  ]
+}

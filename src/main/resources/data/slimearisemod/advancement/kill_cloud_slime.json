@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:adventure/kill_a_mob",
+  "display": {
+    "icon": {
+      "id": "slimearisemod:cloud_slime_ball"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.kill_cloud_slime.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.kill_cloud_slime.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "killed_cloud_slime": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "slimearisemod:cloud_slime"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "killed_cloud_slime"
+    ]
+  ]
+}

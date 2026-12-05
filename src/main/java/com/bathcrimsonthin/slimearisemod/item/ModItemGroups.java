@@ -27,6 +27,8 @@ public class ModItemGroups {
                         output.accept(ModItems.ENDER_SLIME_BALL);
                         output.accept(ModItems.WITHER_SLIME_BALL);
                         output.accept(ModItems.EARTH_SLIME_BALL);
+                        output.accept(ModItems.CLOUD_SLIME_BALL);
+                        output.accept(ModItems.CLOUD_SLIME_BLOCK);
                         output.accept(ModItems.SLIME_GUMMY);
                         output.accept(ModItems.SLIME_PUDDING);
                         output.accept(ModItems.SLIME_ARROW);
@@ -44,6 +46,7 @@ public class ModItemGroups {
                         output.accept(ModItems.WITHER_SLIME_SPAWN_EGG);
                         output.accept(ModItems.EARTH_SLIME_SPAWN_EGG);
                         output.accept(ModItems.END_CRYSTAL_SLIME_SPAWN_EGG);
+                        output.accept(ModItems.CLOUD_SLIME_SPAWN_EGG);
                         output.accept(ModItems.KING_SLIME_SPAWN_EGG);
                     })
                     .build()
