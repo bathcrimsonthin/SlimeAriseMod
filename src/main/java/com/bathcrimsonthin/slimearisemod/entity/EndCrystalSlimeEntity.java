@@ -24,7 +24,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.ResetUniversalAngerTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
@@ -35,7 +34,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -108,9 +106,17 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
         if (!this.level().isClientSide && this.level() instanceof ServerLevel serverLevel) {
             this.updatePersistentAnger(serverLevel, true);
 
-            // 1. 敵対状態の場合：ターゲットに接近したらノータイムでエンドクリスタル爆発
+            // 攻撃対象がクリエイティブ・スペクテイター等で攻撃不可になった場合はターゲット解除
             LivingEntity attackTarget = this.getTarget();
-            if (attackTarget != null && attackTarget.isAlive() && !AlliedSlimeHelper.shouldProtectTarget(this, attackTarget)) {
+            if (attackTarget != null && (!attackTarget.isAlive()
+                    || !this.canAttack(attackTarget)
+                    || AlliedSlimeHelper.shouldProtectTarget(this, attackTarget))) {
+                this.setTarget(null);
+                attackTarget = null;
+            }
+
+            // 1. 敵対状態の場合：攻撃可能なターゲットに接近したらノータイムでエンドクリスタル爆発
+            if (attackTarget != null) {
                 this.entityData.set(DATA_HEAL_TARGET_ID, -1);
                 double triggerDist = 1.65D + (this.getSize() * 0.35D);
                 if (this.distanceToSqr(attackTarget) <= triggerDist * triggerDist) {
@@ -149,7 +155,6 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
 
     /**
      * 周囲の傷ついたモブ・プレイヤーを距離順に回復（最小サイズは回復能力なし）
-     * 回復量目安: (エンダードラゴンへの回復量 * 20 / エンダードラゴンの体力) を基準とした割合回復
      */
     private void tickHealingBeam(ServerLevel level) {
         if (this.isTiny()) {
@@ -168,9 +173,7 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
         // 10 tick (0.5秒) ごとに回復実行（バニラのエンドクリスタルと同じ周期）
         if (this.tickCount % 10 == 0) {
             float amplifier = 4.0f;
-            // バニラ・エンドクリスタル(サイズ2相当)の対ドラゴン回復量は 1.0F / 0.5秒
             float dragonHealEquivalent = 0.5F * this.getSize() * amplifier;
-            // ご指定の基準式: (ドラゴン回復量 * 20 / ドラゴン体力) × (対象の最大HP / 20)
             float healAmount = (dragonHealEquivalent * 20.0F / ENDER_DRAGON_BASE_HEALTH)
                     * (healTarget.getMaxHealth() / 20.0F);
             healTarget.heal(Math.max(0.05F, healAmount));
@@ -183,8 +186,6 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
 
     @Nullable
     private LivingEntity findHealTarget(ServerLevel level) {
-        // 至近距離に近づいた対象だけを回復する（size=2 -> 3.5ブロック, size=4 -> 5.0ブロック）
-        // これにより「ピンチになったらスライムのすぐそばへ駆け込む」立ち回りを促し、遠距離での塩試合を防ぐ
         double healRange = 2.0D + (this.getSize() * 0.75D);
         AABB searchBox = this.getBoundingBox().inflate(healRange);
         List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class, searchBox,
@@ -196,23 +197,6 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
         return candidates.stream()
                 .min(Comparator.comparingDouble(this::distanceToSqr))
                 .orElse(null);
-    }
-
-    private void spawnBeamParticles(ServerLevel level, LivingEntity target) {
-        Vec3 start = this.position().add(0.0D, this.getBbHeight() * 0.5D, 0.0D);
-        Vec3 end = target.position().add(0.0D, target.getBbHeight() * 0.5D, 0.0D);
-        Vec3 diff = end.subtract(start);
-        double dist = diff.length();
-        if (dist < 0.1D) {
-            return;
-        }
-
-        int steps = Math.min(24, Math.max(4, (int) (dist * 2.5D)));
-        for (int i = 1; i < steps; i++) {
-            double t = (double) i / steps;
-            Vec3 p = start.add(diff.scale(t));
-            level.sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, 0.02D, 0.02D, 0.02D, 0.0D);
-        }
     }
 
     /**
@@ -247,7 +231,6 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        // ダメージを受ける直前に回復リンク中の対象を取得しておく
         int linkedId = this.getHealTargetEntityId();
         Entity linkedEntity = (linkedId != -1) ? this.level().getEntity(linkedId) : null;
 
@@ -270,7 +253,10 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
                         12, 0.35D, 0.35D, 0.35D, 0.15D);
             }
 
-            if (attacker instanceof LivingEntity living && !AlliedSlimeHelper.shouldProtectTarget(this, living)) {
+            // クリエイティブ・スペクテイター等の攻撃不可対象（canAttack == false）には敵対・爆発しない
+            if (attacker instanceof LivingEntity living
+                    && this.canAttack(living)
+                    && !AlliedSlimeHelper.shouldProtectTarget(this, living)) {
                 this.setTarget(living);
                 this.startPersistentAngerTimer();
             }
