@@ -16,6 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.animal.Pufferfish;
+import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
@@ -39,6 +40,23 @@ public class PufferfishSlimeEntity extends Slime {
         return Monster.createMonsterAttributes();
     }
 
+    /**
+     * エンドクリスタルスライム単体の判定
+     */
+    public static boolean isEndCrystalSlime(Entity entity) {
+        return entity != null && entity.getClass().getSimpleName().equals("EndCrystalSlimeEntity");
+    }
+
+    /**
+     * フグスライムが EXCLUDE_EXPLOSIVE 時に除外する爆発系エンティティ（クリーパー・ボムスライム・エンドクリスタルスライム・エンドクリスタル）
+     */
+    public static boolean isExplosiveEntity(Entity entity) {
+        return entity instanceof Creeper
+                || entity instanceof BombSlimeEntity
+                || entity instanceof EndCrystal
+                || isEndCrystalSlime(entity);
+    }
+
     // 搭乗中のフグ・上段のスライムに操縦権を渡さず、スライム自身のAIで移動・ジャンプさせる
     @Nullable
     @Override
@@ -59,9 +77,12 @@ public class PufferfishSlimeEntity extends Slime {
 
     @Override
     public boolean canAttack(LivingEntity target) {
+        SlimeAriseConfig.PufferfishSlimeAttackMode attackMode =
+                SlimeAriseConfig.get().behavior.pufferfishSlimeAttackMode;
+        if (attackMode == SlimeAriseConfig.PufferfishSlimeAttackMode.EXCLUDE_EXPLOSIVE && isExplosiveEntity(target)) {
+            return false;
+        }
         if (target instanceof Mob mob) {
-            SlimeAriseConfig.PufferfishSlimeAttackMode attackMode =
-                    SlimeAriseConfig.get().behavior.pufferfishSlimeAttackMode;
             if (!this.canAttackMob(mob, attackMode, AlliedSlimeHelper.isAlliedSlime(this))) {
                 return false;
             }
@@ -74,7 +95,7 @@ public class PufferfishSlimeEntity extends Slime {
         super.tick();
 
         if (!this.level().isClientSide) {
-            // 初回ティック時に内部へフグを搭乗させる（スポーンエッグ・コマンド・分裂後の子スライムすべてに対応）
+            // 初回ティック時に内部へフグを搭乗させる
             if (!this.spawnedRider && this.isAlive()) {
                 this.spawnedRider = true;
                 Pufferfish pufferfish = EntityType.PUFFERFISH.create(this.level());
@@ -102,7 +123,6 @@ public class PufferfishSlimeEntity extends Slime {
         }
     }
 
-    // 近接攻撃で間合いを取れば回避できつつ、近づきすぎると毒を受ける範囲に調整
     private void applyPufferfishStingAround(Pufferfish pufferfish, int puffState) {
         double stingReach = 0.25D + 0.20D * this.getSize() + 0.10D * puffState;
         SlimeAriseConfig.PufferfishSlimeAttackMode attackMode =
@@ -116,6 +136,8 @@ public class PufferfishSlimeEntity extends Slime {
                         && entity != pufferfish
                         && !(entity instanceof Pufferfish)
                         && !(entity instanceof PufferfishSlimeEntity)
+                        && !(attackMode == SlimeAriseConfig.PufferfishSlimeAttackMode.EXCLUDE_EXPLOSIVE && isExplosiveEntity(entity))
+                        && !(isAllied && isEndCrystalSlime(entity))
                         && !AlliedSlimeHelper.shouldProtectTarget(this, entity)
                         && !ModEntitySpawns.isSameSlimeStack(this, entity)
                         && entity.isAlive()
@@ -149,18 +171,17 @@ public class PufferfishSlimeEntity extends Slime {
             return false;
         }
         if (isAllied) {
-            if (AlliedSlimeHelper.isAlliedSlime(mob) || !(mob instanceof Enemy)) {
+            if (AlliedSlimeHelper.isAlliedSlime(mob) || !(mob instanceof Enemy) || isEndCrystalSlime(mob)) {
                 return false;
             }
         }
         return switch (attackMode) {
             case INDISCRIMINATE -> true;
-            case EXCLUDE_EXPLOSIVE -> !(mob instanceof Creeper || mob instanceof BombSlimeEntity);
+            case EXCLUDE_EXPLOSIVE -> !isExplosiveEntity(mob);
             case NO_MOBS -> false;
         };
     }
 
-    // 中サイズ・大サイズが倒されたときは、分裂時に親のフグが残らないよう消去する
     @Override
     public void die(DamageSource damageSource) {
         if (!this.level().isClientSide && !this.isTiny()) {
@@ -177,7 +198,6 @@ public class PufferfishSlimeEntity extends Slime {
         super.remove(reason);
     }
 
-    // 小サイズ撃破などで騎乗が解除されたときは、フグのAIを有効に戻して通常のフグとして動かす
     @Override
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
@@ -194,7 +214,6 @@ public class PufferfishSlimeEntity extends Slime {
         }
     }
 
-    // フグのみスライムの内部中央に配置し、上に積まれる他スライムは他のスライムと同じ標準の騎乗位置にする
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float partialTick) {
         if (passenger instanceof Pufferfish) {
@@ -204,7 +223,6 @@ public class PufferfishSlimeEntity extends Slime {
         return super.getPassengerAttachmentPoint(passenger, dimensions, partialTick);
     }
 
-    // 内部のフグからのダメージや毒を無効化
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (source.getEntity() instanceof Pufferfish) {

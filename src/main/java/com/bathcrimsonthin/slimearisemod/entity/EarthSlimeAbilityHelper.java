@@ -89,6 +89,7 @@ public class EarthSlimeAbilityHelper {
                 || state.is(Blocks.CLAY)
                 || state.is(Blocks.GRAVEL)
                 || state.is(Blocks.MOSS_BLOCK)
+                || state.is(Blocks.MOSS_CARPET)
                 || state.is(Blocks.SOUL_SAND)
                 || state.is(Blocks.SOUL_SOIL)
                 || state.is(Blocks.FARMLAND)
@@ -156,11 +157,8 @@ public class EarthSlimeAbilityHelper {
 
     /**
      * スライムボールをブロックまたは液体に使用・命中させた際の能力発動処理
-     *
-     * @return いずれかの環境能力が発動した場合は true
      */
     public static boolean triggerAtTarget(ServerLevel level, BlockPos hitPos, Direction hitFace, @Nullable LivingEntity owner) {
-        // 1. まず命中座標またはその手前（液面など）に水・溶岩があるか判定
         FluidState hitFluid = level.getFluidState(hitPos);
         BlockPos adjacentPos = hitPos.relative(hitFace);
         FluidState adjFluid = level.getFluidState(adjacentPos);
@@ -176,13 +174,11 @@ public class EarthSlimeAbilityHelper {
 
         BlockState state = level.getBlockState(hitPos);
 
-        // 2. 柔らかい自然ブロック -> ショックウェーブ発生
         if (isSoftNaturalBlock(state)) {
             triggerManualShockwave(level, hitPos, owner);
             return true;
         }
 
-        // 3. 固い自然ブロック -> 命中面を中心に 3x3 のトゲ攻撃
         if (isHardNaturalBlock(level, hitPos, state)) {
             triggerManual3x3Spikes(level, hitPos, hitFace, owner);
             return true;
@@ -245,16 +241,28 @@ public class EarthSlimeAbilityHelper {
         }
     }
 
+    /**
+     * 土の上に雪層(SNOW)や苔カーペット(MOSS_CARPET)等が乗っている場合は、
+     * 下の土がそれらを突き抜けて浮き上がらないよう最表面のブロックを優先して取得する
+     */
     @Nullable
     private static BlockPos findSoftSurfaceBlock(ServerLevel level, BlockPos basePos) {
         for (int dy = 1; dy >= -2; dy--) {
             BlockPos check = basePos.above(dy);
             BlockState state = level.getBlockState(check);
+            if (state.isAir() || !isSoftNaturalBlock(state)) {
+                continue;
+            }
+
             BlockState aboveState = level.getBlockState(check.above());
-            if (!state.isAir()
-                    && isSoftNaturalBlock(state)
-                    && state.isSolidRender(level, check)
-                    && !aboveState.isSolidRender(level, check.above())) {
+            if (!aboveState.isAir()
+                    && (aboveState.is(Blocks.SNOW)
+                    || aboveState.is(Blocks.MOSS_CARPET)
+                    || !aboveState.getCollisionShape(level, check.above()).isEmpty())) {
+                continue;
+            }
+
+            if (state.isSolidRender(level, check) || state.is(Blocks.SNOW) || state.is(Blocks.MOSS_CARPET)) {
                 return check;
             }
         }
@@ -312,7 +320,7 @@ public class EarthSlimeAbilityHelper {
     }
 
     /**
-     * 5. 水/溶岩からオーブを浮上させる（プレイヤー使用時は追尾対象なし・殴ると視線方向に飛ぶモード）
+     * 5. 水/溶岩からオーブを浮上させる
      */
     public static void spawnManualLiquidOrb(ServerLevel level, BlockPos liquidPos, boolean isLava, @Nullable LivingEntity owner) {
         level.playSound(null, liquidPos, isLava ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_FILL,

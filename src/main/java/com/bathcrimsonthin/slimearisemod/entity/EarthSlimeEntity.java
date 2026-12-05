@@ -288,6 +288,7 @@ public class EarthSlimeEntity extends Slime {
                 || state.is(Blocks.CLAY)
                 || state.is(Blocks.GRAVEL)
                 || state.is(Blocks.MOSS_BLOCK)
+                || state.is(Blocks.MOSS_CARPET)
                 || state.is(Blocks.SOUL_SAND)
                 || state.is(Blocks.SOUL_SOIL)
                 || state.is(Blocks.FARMLAND)
@@ -445,16 +446,30 @@ public class EarthSlimeEntity extends Slime {
         }
     }
 
+    /**
+     * 土の上に雪層(SNOW)や苔カーペット(MOSS_CARPET)等が乗っている場合は、
+     * 下の土がそれらを突き抜けて浮き上がらないよう最表面のブロックを優先して取得する
+     */
     @Nullable
     private BlockPos findSoftSurfaceBlock(ServerLevel level, BlockPos basePos) {
         for (int dy = 1; dy >= -2; dy--) {
             BlockPos check = basePos.above(dy);
             BlockState state = level.getBlockState(check);
+            if (state.isAir() || !this.isSoftNaturalBlock(state)) {
+                continue;
+            }
+
             BlockState aboveState = level.getBlockState(check.above());
-            if (!state.isAir()
-                    && this.isSoftNaturalBlock(state)
-                    && state.isSolidRender(level, check)
-                    && !aboveState.isSolidRender(level, check.above())) {
+            // 上に雪や苔カーペット・その他ソフトブロックが乗っている場合は下の土を選ばずスキップする
+            if (!aboveState.isAir()
+                    && (aboveState.is(Blocks.SNOW)
+                    || aboveState.is(Blocks.MOSS_CARPET)
+                    || !aboveState.getCollisionShape(level, check.above()).isEmpty())) {
+                continue;
+            }
+
+            // 通常のフルブロック、または雪層・苔カーペットなどの表面層なら採用
+            if (state.isSolidRender(level, check) || state.is(Blocks.SNOW) || state.is(Blocks.MOSS_CARPET)) {
                 return check;
             }
         }
@@ -557,10 +572,6 @@ public class EarthSlimeEntity extends Slime {
 
     // --- 飛翔体転移（Skyfall Link：地球コアとオーバーワールド上空が直結） ---
 
-    /**
-     * 飛翔体（矢・スプラッシュポーション・雪玉・液体オーブ等）を吸収して上空へ転移させる。
-     * ProjectileImpactMixin と hurt() の両方から共通利用する。
-     */
     public boolean tryAbsorbProjectile(Projectile projectile, @Nullable Entity attacker) {
         if (this.level().isClientSide
                 || !(this.level() instanceof ServerLevel serverLevel)
@@ -570,7 +581,6 @@ public class EarthSlimeEntity extends Slime {
         if (!projectile.isAlive() || SkyfallLinkManager.isSkyfallProjectile(projectile)) {
             return false;
         }
-        // 自身が放った液体オーブは吸収しない
         if (projectile.getOwner() == this) {
             return false;
         }
@@ -636,7 +646,6 @@ public class EarthSlimeEntity extends Slime {
                     : this;
             targetGroundPos = dropTarget.position();
         } else {
-            // ネザー・エンドでも、スライム内の「本物の地球」を通じてオーバーワールド側に繋がる
             targetLevel = overworld;
             if (attacker != null && attacker.isAlive() && attacker.level() == overworld) {
                 dropTarget = attacker;

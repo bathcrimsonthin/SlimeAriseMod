@@ -1,6 +1,7 @@
 package com.bathcrimsonthin.slimearisemod.mixin;
 
 import com.bathcrimsonthin.slimearisemod.entity.AlliedSlimeHelper;
+import com.bathcrimsonthin.slimearisemod.entity.PufferfishSlimeEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -17,7 +18,9 @@ public abstract class MobAllyTargetMixin {
     private void slimearisemod$preventAlliedInvalidTarget(@Nullable LivingEntity target, CallbackInfo ci) {
         Mob self = (Mob) (Object) this;
         if (target != null && AlliedSlimeHelper.isAlliedSlime(self)) {
-            if (target instanceof Player || AlliedSlimeHelper.shouldProtectTarget(self, target)) {
+            if (target instanceof Player
+                    || PufferfishSlimeEntity.isEndCrystalSlime(target)
+                    || AlliedSlimeHelper.shouldProtectTarget(self, target)) {
                 ci.cancel();
             }
         }

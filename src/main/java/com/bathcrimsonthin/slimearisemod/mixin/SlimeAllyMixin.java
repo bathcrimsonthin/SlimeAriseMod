@@ -1,17 +1,21 @@
 package com.bathcrimsonthin.slimearisemod.mixin;
 
 import com.bathcrimsonthin.slimearisemod.entity.AlliedSlimeHelper;
+import com.bathcrimsonthin.slimearisemod.entity.PufferfishSlimeEntity;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -63,6 +67,13 @@ public abstract class SlimeAllyMixin implements AlliedSlimeHelper.AlliedSlimeAcc
         this.slimearisemod$allyLifeTicks = ticks;
     }
 
+    @Unique
+    private boolean slimearisemod$shouldIgnoreTarget(Slime self, LivingEntity target) {
+        return target instanceof Player
+                || PufferfishSlimeEntity.isEndCrystalSlime(target)
+                || AlliedSlimeHelper.shouldProtectTarget(self, target);
+    }
+
     @Inject(method = "tick", at = @At("TAIL"))
     private void slimearisemod$onTick(CallbackInfo ci) {
         Slime self = (Slime) (Object) this;
@@ -71,7 +82,7 @@ public abstract class SlimeAllyMixin implements AlliedSlimeHelper.AlliedSlimeAcc
         }
 
         LivingEntity currentTarget = self.getTarget();
-        if (currentTarget != null && (currentTarget instanceof Player || AlliedSlimeHelper.shouldProtectTarget(self, currentTarget))) {
+        if (currentTarget != null && this.slimearisemod$shouldIgnoreTarget(self, currentTarget)) {
             self.setTarget(null);
         }
 
@@ -105,16 +116,19 @@ public abstract class SlimeAllyMixin implements AlliedSlimeHelper.AlliedSlimeAcc
 
         if (self.tickCount <= 1 || self.tickCount % 5 == 0) {
             AlliedSlimeHelper.updateAlliedTarget(self, this.slimearisemod$allyOwnerUuid);
+            LivingEntity updatedTarget = self.getTarget();
+            if (updatedTarget != null && this.slimearisemod$shouldIgnoreTarget(self, updatedTarget)) {
+                self.setTarget(null);
+            }
         }
 
         LivingEntity target = self.getTarget();
         if (target != null && target.isAlive() && this.isDealsDamage()
-                && !AlliedSlimeHelper.shouldProtectTarget(self, target)) {
+                && !this.slimearisemod$shouldIgnoreTarget(self, target)) {
             this.dealDamage(target);
         }
     }
 
-    // 味方スライムが死亡して分裂する際、生成された子スライムへ味方情報と残り寿命を引き継ぐ
     @Inject(method = "remove", at = @At("RETURN"))
     private void slimearisemod$onRemoveSplitTransfer(Entity.RemovalReason reason, CallbackInfo ci) {
         Slime self = (Slime) (Object) this;
@@ -149,7 +163,7 @@ public abstract class SlimeAllyMixin implements AlliedSlimeHelper.AlliedSlimeAcc
         if (!(entity instanceof LivingEntity target) || entity instanceof IronGolem || entity instanceof Player) {
             return;
         }
-        if (!this.isDealsDamage() || AlliedSlimeHelper.shouldProtectTarget(self, target)) {
+        if (!this.isDealsDamage() || this.slimearisemod$shouldIgnoreTarget(self, target)) {
             return;
         }
         if (target == self.getTarget() || target instanceof Enemy) {
@@ -168,8 +182,33 @@ public abstract class SlimeAllyMixin implements AlliedSlimeHelper.AlliedSlimeAcc
     @Inject(method = "dealDamage", at = @At("HEAD"), cancellable = true)
     private void slimearisemod$onDealDamage(LivingEntity target, CallbackInfo ci) {
         Slime self = (Slime) (Object) this;
-        if (AlliedSlimeHelper.shouldProtectTarget(self, target)) {
+        if (this.slimearisemod$shouldIgnoreTarget(self, target)) {
             ci.cancel();
+            return;
+        }
+
+        // 召喚された味方スライムの攻撃は、召喚主プレイヤーの攻撃として扱い討伐判定・経験値・進捗を有効化する
+        if (this.slimearisemod$allyOwnerUuid != null
+                && !self.level().isClientSide
+                && self.level() instanceof ServerLevel serverLevel
+                && self.isAlive()) {
+            Player owner = serverLevel.getPlayerByUUID(this.slimearisemod$allyOwnerUuid);
+            if (owner != null) {
+                ci.cancel();
+                int size = self.getSize();
+                if (self.hasLineOfSight(target)
+                        && self.distanceToSqr(target) < 0.6D * (double) size * 0.6D * (double) size) {
+                    float attackDamage = (float) self.getAttributeValue(Attributes.ATTACK_DAMAGE);
+                    DamageSource source = serverLevel.damageSources().playerAttack(owner);
+                    target.setLastHurtByPlayer(owner);
+                    if (target.hurt(source, attackDamage)) {
+                        target.setLastHurtByPlayer(owner);
+                        EnchantmentHelper.doPostAttackEffects(serverLevel, target, source);
+                        self.playSound(SoundEvents.SLIME_ATTACK, 1.0F,
+                                (self.getRandom().nextFloat() - self.getRandom().nextFloat()) * 0.2F + 1.0F);
+                    }
+                }
+            }
         }
     }
 

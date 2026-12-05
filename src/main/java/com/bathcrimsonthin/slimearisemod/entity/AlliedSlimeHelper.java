@@ -102,12 +102,12 @@ public final class AlliedSlimeHelper {
         }
 
         LivingEntity currentTarget = slime.getTarget();
-        if (currentTarget != null && (!currentTarget.isAlive() || currentTarget instanceof Player || shouldProtectTarget(slime, currentTarget))) {
+        if (currentTarget != null && !isValidEnemy(slime, currentTarget)) {
             slime.setTarget(null);
             currentTarget = null;
         }
 
-        if (slime.getLastHurtByMob() != null && shouldProtectTarget(slime, slime.getLastHurtByMob())) {
+        if (slime.getLastHurtByMob() != null && !isValidEnemy(slime, slime.getLastHurtByMob())) {
             slime.setLastHurtByMob(null);
         }
 
@@ -140,11 +140,14 @@ public final class AlliedSlimeHelper {
         slime.setTarget(hostiles.isEmpty() ? null : hostiles.get(0));
     }
 
-    private static boolean isValidEnemy(Slime slime, @Nullable LivingEntity candidate) {
+    public static boolean isValidEnemy(Slime slime, @Nullable LivingEntity candidate) {
         if (candidate == null || !candidate.isAlive() || candidate == slime) {
             return false;
         }
         if (candidate instanceof Player) {
+            return false;
+        }
+        if (PufferfishSlimeEntity.isEndCrystalSlime(candidate)) {
             return false;
         }
         return !shouldProtectTarget(slime, candidate);
