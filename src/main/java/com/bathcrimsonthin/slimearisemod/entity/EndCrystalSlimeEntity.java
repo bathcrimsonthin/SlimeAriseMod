@@ -201,6 +201,7 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
 
     /**
      * 敵対して接近した瞬間のノータイム・エンドクリスタル爆発
+     * 鉄格子（檻）に覆われているため通常のエンドクリスタル(6.0F)より威力が減衰している
      */
     private void detonateLikeEndCrystal(ServerLevel level) {
         if (this.detonated) {
@@ -208,13 +209,22 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
         }
         this.detonated = true;
 
-        float power = (this.getSize() >= 4) ? 7.0F : 6.0F;
+        int size = this.getSize();
+        float power;
+        if (size >= 4) {
+            power = 3.8F;
+        } else if (size >= 2) {
+            power = 3.0F;
+        } else {
+            power = 2.2F;
+        }
+
         Level.ExplosionInteraction interaction = com.bathcrimsonthin.slimearisemod.config.SlimeAriseConfig.get().behavior.allowEndCrystalSlimeBlockGriefing
                 ? Level.ExplosionInteraction.BLOCK
                 : Level.ExplosionInteraction.NONE;
 
         level.playSound(null, this.getX(), this.getY(), this.getZ(),
-                SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2.0F, 1.0F);
+                SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.6F, 1.05F);
         level.explode(this, this.getX(), this.getY(0.5D), this.getZ(), power, interaction);
 
         this.discard();

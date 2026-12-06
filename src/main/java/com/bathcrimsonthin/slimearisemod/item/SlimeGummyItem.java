@@ -44,11 +44,11 @@ public class SlimeGummyItem extends Item {
         return super.finishUsingItem(stack, level, livingEntity);
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        tooltipComponents.add(
-                Component.translatable("item.slimearisemod.slime_gummy.tooltip").withStyle(ChatFormatting.GREEN)
-        );
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-    }
+//    @Override
+//    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+//        tooltipComponents.add(
+//                Component.translatable("item.slimearisemod.slime_gummy.tooltip").withStyle(ChatFormatting.GREEN)
+//        );
+//        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+//    }
 }

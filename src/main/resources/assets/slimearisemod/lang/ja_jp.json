@@ -5,58 +5,84 @@
   "item.slimearisemod.ender_slime_ball": "エンダースライムボール",
   "item.slimearisemod.wither_slime_ball": "ウィザースライムボール",
   "item.slimearisemod.earth_slime_ball": "地球スライムボール",
-
+  "item.slimearisemod.cloud_slime_ball": "雲スライムボール",
+  "item.slimearisemod.blaze_curry_bread": "ブレイズカレーパン",
   "item.slimearisemod.slimy_crown": "ぬるぬるした王冠",
-  "item.slimearisemod.slimy_crown.tooltip": "満月の夜、湿地帯の空の下で掲げると…？",
+  "item.slimearisemod.slimy_sword": "ぬるぬるした剣",
+  "item.slimearisemod.slime_gummy": "スライムグミ",
+  "item.slimearisemod.slime_pudding": "スライムプリン",
+  "item.slimearisemod.slime_arrow": "スライムの矢",
+  "item.slimearisemod.sticky_torch": "粘着たいまつ",
+  "item.slimearisemod.slime_bottle": "スライム入り瓶",
+  "item.slimearisemod.slime_solvent": "粘液溶解液",
+  "item.slimearisemod.pseudo_celestial_sphere": "疑似天球",
+  "item.slimearisemod.mystery_lingering_potion": "謎の残留ポーション",
+
+  "block.slimearisemod.sticky_torch": "粘着たいまつ",
+  "block.slimearisemod.slime_cushion": "スライムクッション",
+  "block.slimearisemod.cloud_slime_block": "雲スライムブロック",
+
+  "tooltip.slimearisemod.hold_shift": "Shiftキーで詳細を表示",
+
+  "tooltip.slimearisemod.blaze_slime_ball": "[食] 口から火球を自動連射",
+  "tooltip.slimearisemod.blaze_slime_ball.detail1": "発動中は火炎耐性も付与される",
+
+  "tooltip.slimearisemod.blaze_curry_bread": "[食] 螺旋火球を連射する激辛パン",
+  "tooltip.slimearisemod.blaze_curry_bread.detail1": "効果中にスニークで貫通火炎熱線を放射",
+
+  "tooltip.slimearisemod.wither_slime_ball": "[頭装備+食] ウィザー頭を憑依させる",
+  "tooltip.slimearisemod.wither_slime_ball.detail1": "ウィザースケルトンの頭を被って食べると発動",
+  "tooltip.slimearisemod.wither_slime_ball.detail2": "敵を凝視すると自動砲撃する",
+
+  "tooltip.slimearisemod.ender_slime_ball": "[投] 跳ねてからテレポートする",
+  "tooltip.slimearisemod.ender_slime_ball.detail1": "跳ねている内にもう一つ消費するとその場へ即座にワープ",
+  "tooltip.slimearisemod.ender_slime_ball.detail2": "着地地点の状況を確認する安全機能付き",
+
+  "tooltip.slimearisemod.earth_slime_ball": "[使用/投] 自然の力を呼び起こす",
+  "tooltip.slimearisemod.earth_slime_ball.detail1": "ブロックに当てると地殻のトゲやショックウェーブなどを発生させる",
+
+  "tooltip.slimearisemod.pseudo_celestial_sphere": "[使用] 矢などを防いだ際、空から落ちてくる",
+
+  "tooltip.slimearisemod.witch_slime_ball": "[クラフト/使用] 簡易醸造・溶解液の素材",
+  "tooltip.slimearisemod.witch_slime_ball.detail1": "醸造台なしで残留ポーションや粘液溶解液を作成できる",
+
+  "tooltip.slimearisemod.cloud_slime_ball": "[投] 当たった敵を上空へ浮かせる雲を発生",
+  "tooltip.slimearisemod.cloud_slime_block": "[設置] スライムの雨を降らせる",
+  "tooltip.slimearisemod.cloud_slime_block.detail1": "直下のモブの移動速度を低下",
+  "tooltip.slimearisemod.cloud_slime_block.detail2": "直下の作物の成長を促進",
+
+  "tooltip.slimearisemod.slimy_crown": "満月の夜、湿地帯の空の下で掲げると…？",
+
+  "tooltip.slimearisemod.slimy_sword": "[使用] 粘液結界",
+  "tooltip.slimearisemod.slimy_sword.detail1": "地面に衝撃波を放ち、領域と配下スライムを召喚する",
+
+  "tooltip.slimearisemod.slime_gummy": "[食] 素早く食べられ、跳躍力が上がる",
+  "tooltip.slimearisemod.slime_pudding": "[食] 有害なステータス効果を一つ解除",
+
+  "tooltip.slimearisemod.slime_arrow": "[射撃] 壁や床で跳弾して敵を追尾する矢",
+  "tooltip.slimearisemod.slime_arrow.detail1": "バウンド後に近くの敵へ誘導し、威力と鈍足が強化される",
+
+  "tooltip.slimearisemod.sticky_torch": "[投/設置] 遠くの壁や天井に張り付く松明",
+  "tooltip.slimearisemod.sticky_torch.detail1": "投げて離れた場所に設置でき、直接天井にも貼れる",
+
+  "tooltip.slimearisemod.slime_bottle": "[投] 着弾地点にスライムクッションを展開",
+  "tooltip.slimearisemod.slime_bottle.detail1": "3x3のクッションを生成し、着地時に落下ダメージ無効",
+
+  "tooltip.slimearisemod.slime_solvent": "[投/使用] スライムに固定ダメージ/分裂防止",
+  "tooltip.slimearisemod.slime_solvent.detail1": "周囲のスライムに固定ダメージを与え、倒した際に分裂させない",
+
   "item.slimearisemod.slimy_crown.fail.biome": "湿地帯でなければ反応しないようだ…",
   "item.slimearisemod.slimy_crown.fail.sky": "空が見える地上でなければ使えないようだ…",
   "item.slimearisemod.slimy_crown.fail.night": "夜でなければ反応しないようだ…",
   "item.slimearisemod.slimy_crown.fail.full_moon": "満月の夜でなければ力を発揮しないようだ…",
-
-  "item.slimearisemod.slimy_sword": "ぬるぬるした剣",
-  "item.slimearisemod.slimy_sword.tooltip": "右クリック：粘液結界",
-  "item.slimearisemod.slimy_sword.tooltip2": "地面に衝撃波を放ち、領域と配下スライムを召喚する",
   "item.slimearisemod.slimy_sword.fail.air": "地面の近くでなければ突き刺せない！",
-
-  "item.slimearisemod.wither_slime_ball.tooltip": "頭蓋骨を被ると...？",
-
-  "item.slimearisemod.slime_gummy": "スライムグミ",
-  "item.slimearisemod.slime_gummy.tooltip": "素早く食べられ、わずかに跳躍力が上がる",
-  "item.slimearisemod.slime_pudding": "スライムプリン",
-  "item.slimearisemod.slime_pudding.tooltip": "食べると有害な効果をランダムに1つ解除する",
-
-  "item.slimearisemod.slime_arrow": "スライムの矢",
-  "entity.slimearisemod.slime_arrow": "スライムの矢",
-
-  "block.slimearisemod.sticky_torch": "粘着たいまつ",
-  "item.slimearisemod.sticky_torch": "粘着たいまつ",
-  "item.slimearisemod.sticky_torch.tooltip": "遠くへ投げて壁や天井にそのまま貼り付けられる",
-  "item.slimearisemod.sticky_torch.tooltip2": "直接右クリックで天井にも設置可能",
-  "entity.slimearisemod.sticky_torch_projectile": "粘着たいまつ",
-
-  "item.slimearisemod.slime_bottle": "スライム入り瓶",
-  "block.slimearisemod.slime_cushion": "スライムクッション",
-  "item.slimearisemod.slime_bottle.tooltip.1": "右クリックで投げ、着弾地点に3x3のスライムクッションを展開",
-  "item.slimearisemod.slime_bottle.tooltip.2": "着地時に大きく跳ねて落下ダメージを無効化（スニークで停止）",
-  "advancements.slimearisemod.craft_slime_bottle.title": "緊急エアバッグ",
-  "advancements.slimearisemod.craft_slime_bottle.description": "スライム入り瓶を作成する",
-
-  "item.slimearisemod.slime_solvent": "粘液溶解液",
-  "entity.slimearisemod.slime_solvent_projectile": "粘液溶解液",
-  "tooltip.slimearisemod.slime_solvent.1": "周囲のスライムに固定ダメージを与え、倒した際に分裂させない",
-  "advancement.slimearisemod.craft_slime_solvent.title": "粘液溶解",
-  "advancement.slimearisemod.craft_slime_solvent.description": "粘液溶解液を作成する",
-
-  "item.slimearisemod.pseudo_celestial_sphere": "疑似天球",
-
-  "item.slimearisemod.ender_slime_ball.tooltip.1": "跳ねるたびに加速し、生物に直撃すると位置を入れ替える",
-  "item.slimearisemod.ender_slime_ball.tooltip.2": "飛行中に再使用でもう1個消費し、その場へ即座にワープ",
   "item.slimearisemod.ender_slime_ball.unsafe": "着地地点が危険なためテレポートを中断しました",
-  "item.slimearisemod.slime_arrow.tooltip": "壁や床でバウンドすると周囲の敵を自動追尾し、威力と鈍足が強化される",
 
+  "entity.slimearisemod.slime_arrow": "スライムの矢",
+  "entity.slimearisemod.sticky_torch_projectile": "粘着たいまつ",
+  "entity.slimearisemod.slime_solvent_projectile": "粘液溶解液",
   "entity.slimearisemod.cloud_slime": "雲スライム",
-  "item.slimearisemod.cloud_slime_spawn_egg": "雲スライムのスポーンエッグ","item.slimearisemod.cloud_slime_ball": "雲スライムボール",
-  "block.slimearisemod.cloud_slime_block": "雲スライムブロック",
+  "item.slimearisemod.cloud_slime_spawn_egg": "雲スライムのスポーンエッグ",
   "entity.slimearisemod.thrown_cloud_slime_ball": "投げられた雲スライムボール",
   "entity.slimearisemod.mini_slime_rain_cloud": "小さなスライム雨雲",
   "entity.slimearisemod.rising_cloud_slime": "浮上する雲スライムブロック",
@@ -74,8 +100,6 @@
   "item.slimearisemod.wither_slime_spawn_egg": "ウィザースライムのスポーンエッグ",
   "item.slimearisemod.king_slime_spawn_egg": "キングスライムのスポーンエッグ",
 
-  "item.slimearisemod.mystery_lingering_potion": "謎の残留ポーション",
-
   "itemGroup.slimearisemod.slime_arise_tab": "Slime Arise",
 
   "entity.slimearisemod.earth_slime": "地球スライム",
@@ -85,6 +109,10 @@
 
   "entity.slimearisemod.end_crystal_slime": "エンドクリスタルスライム",
   "item.slimearisemod.end_crystal_slime_spawn_egg": "エンドクリスタルスライムのスポーンエッグ",
+
+  "effect.slimearisemod.spicy_breath": "激辛",
+  "effect.slimearisemod.wither_possession": "凋落の憑依",
+  "effect.slimearisemod.soil_protection": "土壌の加護",
 
   "entity.slimearisemod.blaze_slime": "ブレイズスライム",
   "entity.slimearisemod.rabbit_slime": "バニースライム",
@@ -166,11 +194,15 @@
   "advancements.slimearisemod.craft_cloud_slime_block.title": "空へ昇る弾力",
   "advancements.slimearisemod.craft_cloud_slime_block.description": "雲スライムブロックをクラフトする",
 
-  "effect.slimearisemod.soil_protection": "土壌の加護",
   "advancements.slimearisemod.angels_share.title": "天使のわけまえ",
   "advancements.slimearisemod.angels_share.description": "耕地スライムに育ったジャガイモをつまみ食いさせて植え直させる（収量は1つ減るが毒ジャガイモが混ざらなくなる）",
   "advancements.slimearisemod.toxin_purifier.title": "毒抜きの胃袋",
   "advancements.slimearisemod.toxin_purifier.description": "耕地スライムに青白い毒ジャガイモを食べさせて浄化する",
   "advancements.slimearisemod.guardian_of_the_soil.title": "畑の守護者",
-  "advancements.slimearisemod.guardian_of_the_soil.description": "耕地スライムの土壌の加護によって耕地の踏み荒らしを防ぐ"
+  "advancements.slimearisemod.guardian_of_the_soil.description": "耕地スライムの土壌の加護によって耕地の踏み荒らしを防ぐ",
+
+  "advancements.slimearisemod.craft_slime_bottle.title": "緊急エアバッグ",
+  "advancements.slimearisemod.craft_slime_bottle.description": "スライム入り瓶を作成する",
+  "advancement.slimearisemod.craft_slime_solvent.title": "粘液溶解",
+  "advancement.slimearisemod.craft_slime_solvent.description": "粘液溶解液を作成する"
 }

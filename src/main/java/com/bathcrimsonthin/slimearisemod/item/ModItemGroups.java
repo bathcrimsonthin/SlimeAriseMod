@@ -29,6 +29,7 @@ public class ModItemGroups {
                         output.accept(ModItems.EARTH_SLIME_BALL);
                         output.accept(ModItems.CLOUD_SLIME_BALL);
                         output.accept(ModItems.CLOUD_SLIME_BLOCK);
+                        output.accept(ModItems.BLAZE_CURRY_BREAD);
                         output.accept(ModItems.SLIME_GUMMY);
                         output.accept(ModItems.SLIME_PUDDING);
                         output.accept(ModItems.SLIME_ARROW);

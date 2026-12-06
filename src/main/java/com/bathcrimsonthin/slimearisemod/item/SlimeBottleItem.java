@@ -27,12 +27,12 @@ public class SlimeBottleItem extends Item implements ProjectileItem {
         super(properties);
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        tooltipComponents.add(Component.translatable("item.slimearisemod.slime_bottle.tooltip.1").withStyle(ChatFormatting.GREEN));
-        tooltipComponents.add(Component.translatable("item.slimearisemod.slime_bottle.tooltip.2").withStyle(ChatFormatting.GRAY));
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-    }
+//    @Override
+//    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+//        tooltipComponents.add(Component.translatable("item.slimearisemod.slime_bottle.tooltip.1").withStyle(ChatFormatting.GREEN));
+//        tooltipComponents.add(Component.translatable("item.slimearisemod.slime_bottle.tooltip.2").withStyle(ChatFormatting.GRAY));
+//        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+//    }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {

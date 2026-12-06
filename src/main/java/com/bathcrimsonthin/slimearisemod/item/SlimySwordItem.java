@@ -278,14 +278,14 @@ public class SlimySwordItem extends SwordItem {
         return startY;
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        tooltipComponents.add(
-                Component.translatable("item.slimearisemod.slimy_sword.tooltip").withStyle(ChatFormatting.GREEN)
-        );
-        tooltipComponents.add(
-                Component.translatable("item.slimearisemod.slimy_sword.tooltip2").withStyle(ChatFormatting.GRAY)
-        );
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-    }
+//    @Override
+//    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+//        tooltipComponents.add(
+//                Component.translatable("item.slimearisemod.slimy_sword.tooltip").withStyle(ChatFormatting.GREEN)
+//        );
+//        tooltipComponents.add(
+//                Component.translatable("item.slimearisemod.slimy_sword.tooltip2").withStyle(ChatFormatting.GRAY)
+//        );
+//        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+//    }
 }

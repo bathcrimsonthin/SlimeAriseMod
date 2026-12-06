@@ -223,6 +223,14 @@ public class ModItems {
                     new Item.Properties())
     );
 
+    public static final Item BLAZE_CURRY_BREAD = registerItem(
+            "blaze_curry_bread",
+            new BlazeCurryBreadItem(new Item.Properties()
+                    .food(BlazeCurryBreadItem.BLAZE_CURRY_BREAD_FOOD)
+                    .stacksTo(16)
+                    .rarity(Rarity.UNCOMMON))
+    );
+
     // 初期化メソッド(onInitializeから呼ぶ)
     public static void registerModItems() {
         SlimeAriseMod.LOGGER.info("Registering Mod Items for " + SlimeAriseMod.MOD_ID);

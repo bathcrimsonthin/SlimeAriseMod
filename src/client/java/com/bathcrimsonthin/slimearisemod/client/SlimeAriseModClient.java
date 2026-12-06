@@ -63,6 +63,7 @@ public class SlimeAriseModClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		ModItemTooltips.register();
 		// モブ・投擲物に描画用レンダラーを紐付ける
 		EntityRendererRegistry.register(ModEntities.BLAZE_SLIME, BlazeSlimeRenderer::new);
 		EntityRendererRegistry.register(ModEntities.RABBIT_SLIME, RabbitSlimeRenderer::new);

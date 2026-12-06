@@ -17,6 +17,18 @@ public final class ModEffects {
             new SoilProtectionEffect(MobEffectCategory.BENEFICIAL, 0x5E8C31)
     );
 
+    public static final Holder<MobEffect> SPICY_BREATH = Registry.registerForHolder(
+            BuiltInRegistries.MOB_EFFECT,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "spicy_breath"),
+            new SpicyBreathEffect(MobEffectCategory.BENEFICIAL, 0xFF4500)
+    );
+
+    public static final Holder<MobEffect> WITHER_POSSESSION = Registry.registerForHolder(
+            BuiltInRegistries.MOB_EFFECT,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "wither_possession"),
+            new WitherPossessionEffect(MobEffectCategory.BENEFICIAL, 0x2B2B2B)
+    );
+
     private ModEffects() {
     }
 

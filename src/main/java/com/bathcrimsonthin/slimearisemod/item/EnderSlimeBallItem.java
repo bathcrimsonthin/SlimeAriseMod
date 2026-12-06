@@ -101,14 +101,14 @@ public class EnderSlimeBallItem extends Item implements ProjectileItem {
         return projectile;
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        tooltipComponents.add(
-                Component.translatable("item.slimearisemod.ender_slime_ball.tooltip.1").withStyle(ChatFormatting.DARK_AQUA)
-        );
-        tooltipComponents.add(
-                Component.translatable("item.slimearisemod.ender_slime_ball.tooltip.2").withStyle(ChatFormatting.GRAY)
-        );
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-    }
+//    @Override
+//    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+//        tooltipComponents.add(
+//                Component.translatable("item.slimearisemod.ender_slime_ball.tooltip.1").withStyle(ChatFormatting.DARK_AQUA)
+//        );
+//        tooltipComponents.add(
+//                Component.translatable("item.slimearisemod.ender_slime_ball.tooltip.2").withStyle(ChatFormatting.GRAY)
+//        );
+//        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+//    }
 }

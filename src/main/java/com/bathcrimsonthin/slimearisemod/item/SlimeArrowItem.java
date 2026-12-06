@@ -34,11 +34,11 @@ public class SlimeArrowItem extends ArrowItem {
         return arrow;
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        tooltipComponents.add(
-                Component.translatable("item.slimearisemod.slime_arrow.tooltip").withStyle(ChatFormatting.GREEN)
-        );
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-    }
+//    @Override
+//    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+//        tooltipComponents.add(
+//                Component.translatable("item.slimearisemod.slime_arrow.tooltip").withStyle(ChatFormatting.GREEN)
+//        );
+//        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+//    }
 }

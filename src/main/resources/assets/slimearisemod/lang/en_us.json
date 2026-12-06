@@ -5,59 +5,84 @@
   "item.slimearisemod.ender_slime_ball": "Ender Slimeball",
   "item.slimearisemod.wither_slime_ball": "Wither Slime Ball",
   "item.slimearisemod.earth_slime_ball": "Earth Slime Ball",
-
+  "item.slimearisemod.cloud_slime_ball": "Cloud Slime Ball",
+  "item.slimearisemod.blaze_curry_bread": "Blaze Curry Bread",
   "item.slimearisemod.slimy_crown": "Slimy Crown",
-  "item.slimearisemod.slimy_crown.tooltip": "Hold it aloft under the open sky of a swamp on a full moon night...",
+  "item.slimearisemod.slimy_sword": "Slimy Sword",
+  "item.slimearisemod.slime_gummy": "Slime Gummy",
+  "item.slimearisemod.slime_pudding": "Slime Pudding",
+  "item.slimearisemod.slime_arrow": "Slime Arrow",
+  "item.slimearisemod.sticky_torch": "Sticky Torch",
+  "item.slimearisemod.slime_bottle": "Slime Bottle",
+  "item.slimearisemod.slime_solvent": "Slime Solvent",
+  "item.slimearisemod.pseudo_celestial_sphere": "Pseudo Celestial Sphere",
+  "item.slimearisemod.mystery_lingering_potion": "Mystery Lingering Potion",
+
+  "block.slimearisemod.sticky_torch": "Sticky Torch",
+  "block.slimearisemod.slime_cushion": "Slime Cushion",
+  "block.slimearisemod.cloud_slime_block": "Cloud Slime Block",
+
+  "tooltip.slimearisemod.hold_shift": "Hold Shift for details",
+
+  "tooltip.slimearisemod.blaze_slime_ball": "[Eat] Auto-fires fireballs from your mouth",
+  "tooltip.slimearisemod.blaze_slime_ball.detail1": "Also grants Fire Resistance while active",
+
+  "tooltip.slimearisemod.blaze_curry_bread": "[Eat] Spicy bread that fires spiraling fireballs",
+  "tooltip.slimearisemod.blaze_curry_bread.detail1": "Sneak while active to unleash a piercing inferno beam",
+
+  "tooltip.slimearisemod.wither_slime_ball": "[Head+Eat] Summons floating Wither skulls",
+  "tooltip.slimearisemod.wither_slime_ball.detail1": "Activates when eaten while wearing a Wither Skeleton Skull",
+  "tooltip.slimearisemod.wither_slime_ball.detail2": "Automatically bombards enemies you gaze at",
+
+  "tooltip.slimearisemod.ender_slime_ball": "[Throw] Bounces before teleporting",
+  "tooltip.slimearisemod.ender_slime_ball.detail1": "Consume another while bouncing to warp immediately to its spot",
+  "tooltip.slimearisemod.ender_slime_ball.detail2": "Includes a safety check to verify the landing spot",
+
+  "tooltip.slimearisemod.earth_slime_ball": "[Use/Throw] Awakens the forces of nature",
+  "tooltip.slimearisemod.earth_slime_ball.detail1": "Triggers earth spikes and shockwaves when hitting blocks",
+
+  "tooltip.slimearisemod.pseudo_celestial_sphere": "[Use] Falls from the sky when blocking arrows and projectiles",
+
+  "tooltip.slimearisemod.witch_slime_ball": "[Craft/Use] Material for quick brewing and solvent",
+  "tooltip.slimearisemod.witch_slime_ball.detail1": "Used to craft Lingering Potions and Slime Solvent without a brewing stand",
+
+  "tooltip.slimearisemod.cloud_slime_ball": "[Throw] Spawns a cloud that lifts hit enemies skyward",
+  "tooltip.slimearisemod.cloud_slime_block": "[Place] Rains down slime",
+  "tooltip.slimearisemod.cloud_slime_block.detail1": "Slows down mobs directly beneath it",
+  "tooltip.slimearisemod.cloud_slime_block.detail2": "Accelerates crop growth directly beneath it",
+
+  "tooltip.slimearisemod.slimy_crown": "Hold it aloft under the open sky of a swamp on a full moon night...",
+
+  "tooltip.slimearisemod.slimy_sword": "[Use] Slime Barrier",
+  "tooltip.slimearisemod.slimy_sword.detail1": "Unleashes a shockwave on the ground to deploy slime fields and summon loyal slimes",
+
+  "tooltip.slimearisemod.slime_gummy": "[Eat] Quick to eat and grants a jump boost",
+  "tooltip.slimearisemod.slime_pudding": "[Eat] Removes 1 harmful status effect",
+
+  "tooltip.slimearisemod.slime_arrow": "[Shoot] Bounces off walls and floors to home in on enemies",
+  "tooltip.slimearisemod.slime_arrow.detail1": "Homes in on nearby enemies after bouncing with increased damage and slowness",
+
+  "tooltip.slimearisemod.sticky_torch": "[Throw/Place] Sticks onto distant walls and ceilings",
+  "tooltip.slimearisemod.sticky_torch.detail1": "Can be thrown to place from afar or placed directly on ceilings",
+
+  "tooltip.slimearisemod.slime_bottle": "[Throw] Deploys a Slime Cushion on impact",
+  "tooltip.slimearisemod.slime_bottle.detail1": "Creates a 3x3 cushion that negates fall damage on landing",
+
+  "tooltip.slimearisemod.slime_solvent": "[Throw/Use] Deals fixed damage / stops slime splitting",
+  "tooltip.slimearisemod.slime_solvent.detail1": "Deals fixed damage to nearby slimes and prevents them from splitting on death",
+
   "item.slimearisemod.slimy_crown.fail.biome": "It only reacts within a swamp...",
   "item.slimearisemod.slimy_crown.fail.sky": "You must be under an open sky...",
   "item.slimearisemod.slimy_crown.fail.night": "It only reacts at night...",
   "item.slimearisemod.slimy_crown.fail.full_moon": "It requires the light of a full moon...",
-
-  "item.slimearisemod.slimy_sword": "Slimy Sword",
-  "item.slimearisemod.slimy_sword.tooltip": "Right-Click: Slime Barrier",
-  "item.slimearisemod.slimy_sword.tooltip2": "Slams the ground to deploy slime fields and summon loyal slimes",
   "item.slimearisemod.slimy_sword.fail.air": "You must be near the ground to slam the sword!",
-
-  "item.slimearisemod.wither_slime_ball.tooltip": "Wearing a skull...?",
-
-  "item.slimearisemod.slime_gummy": "Slime Gummy",
-  "item.slimearisemod.slime_gummy.tooltip": "Quick to eat and grants a brief jump boost",
-  "item.slimearisemod.slime_pudding": "Slime Pudding",
-  "item.slimearisemod.slime_pudding.tooltip": "Removes 1 random harmful effect when eaten",
-
-  "item.slimearisemod.slime_arrow": "Slime Arrow",
-  "entity.slimearisemod.slime_arrow": "Slime Arrow",
-
-  "block.slimearisemod.sticky_torch": "Sticky Torch",
-  "item.slimearisemod.sticky_torch": "Sticky Torch",
-  "item.slimearisemod.sticky_torch.tooltip": "Throw to stick onto distant walls and ceilings",
-  "item.slimearisemod.sticky_torch.tooltip2": "Can also be placed directly on ceilings",
-  "entity.slimearisemod.sticky_torch_projectile": "Sticky Torch",
-
-  "item.slimearisemod.slime_bottle": "Slime Bottle",
-  "block.slimearisemod.slime_cushion": "Slime Cushion",
-  "item.slimearisemod.slime_bottle.tooltip.1": "Right-click to throw and deploy a 3x3 Slime Cushion on impact",
-  "item.slimearisemod.slime_bottle.tooltip.2": "Bounces on landing to negate fall damage (Sneak to stop)",
-  "advancements.slimearisemod.craft_slime_bottle.title": "Emergency Airbag",
-  "advancements.slimearisemod.craft_slime_bottle.description": "Craft a Slime Bottle",
-
-  "item.slimearisemod.slime_solvent": "Slime Solvent",
-  "entity.slimearisemod.slime_solvent_projectile": "Slime Solvent",
-  "tooltip.slimearisemod.slime_solvent.1": "Deals fixed damage to nearby slimes and prevents splitting on kill",
-  "advancement.slimearisemod.craft_slime_solvent.title": "Slime Dissolution",
-  "advancement.slimearisemod.craft_slime_solvent.description": "Craft a Slime Solvent",
-
-  "item.slimearisemod.pseudo_celestial_sphere": "Pseudo Celestial Sphere",
-
-  "item.slimearisemod.ender_slime_ball.tooltip.1": "Accelerates on each bounce and swaps positions on direct mob hit",
-  "item.slimearisemod.ender_slime_ball.tooltip.2": "Use again while airborne to consume another and warp immediately",
   "item.slimearisemod.ender_slime_ball.unsafe": "Teleport aborted due to hazardous landing",
-  "item.slimearisemod.slime_arrow.tooltip": "Bounces off blocks to home in on nearby enemies with bonus damage and slowness",
 
+  "entity.slimearisemod.slime_arrow": "Slime Arrow",
+  "entity.slimearisemod.sticky_torch_projectile": "Sticky Torch",
+  "entity.slimearisemod.slime_solvent_projectile": "Slime Solvent",
   "entity.slimearisemod.cloud_slime": "Cloud Slime",
   "item.slimearisemod.cloud_slime_spawn_egg": "Cloud Slime Spawn Egg",
-  "item.slimearisemod.cloud_slime_ball": "Cloud Slime Ball",
-  "block.slimearisemod.cloud_slime_block": "Cloud Slime Block",
   "entity.slimearisemod.thrown_cloud_slime_ball": "Thrown Cloud Slime Ball",
   "entity.slimearisemod.mini_slime_rain_cloud": "Mini Slime Rain Cloud",
   "entity.slimearisemod.rising_cloud_slime": "Rising Cloud Slime Block",
@@ -75,8 +100,6 @@
   "item.slimearisemod.wither_slime_spawn_egg": "Wither Slime Spawn Egg",
   "item.slimearisemod.king_slime_spawn_egg": "King Slime Spawn Egg",
 
-  "item.slimearisemod.mystery_lingering_potion": "Mystery Lingering Potion",
-
   "itemGroup.slimearisemod.slime_arise_tab": "Slime Arise",
 
   "entity.slimearisemod.earth_slime": "Earth Slime",
@@ -86,6 +109,10 @@
 
   "entity.slimearisemod.end_crystal_slime": "End Crystal Slime",
   "item.slimearisemod.end_crystal_slime_spawn_egg": "End Crystal Slime Spawn Egg",
+
+  "effect.slimearisemod.spicy_breath": "Spicy Breath",
+  "effect.slimearisemod.wither_possession": "Wither Possession",
+  "effect.slimearisemod.soil_protection": "Soil Protection",
 
   "entity.slimearisemod.blaze_slime": "Blaze Slime",
   "entity.slimearisemod.rabbit_slime": "Rabbit Slime",
@@ -167,11 +194,15 @@
   "advancements.slimearisemod.craft_cloud_slime_block.title": "Upward Bounce",
   "advancements.slimearisemod.craft_cloud_slime_block.description": "Craft a Cloud Slime Block",
 
-  "effect.slimearisemod.soil_protection": "Soil Protection",
   "advancements.slimearisemod.angels_share.title": "Angel's Share",
   "advancements.slimearisemod.angels_share.description": "Let a Farmland Slime nibble and replant mature potatoes (yields one fewer potato, but eliminates poisonous potatoes)",
   "advancements.slimearisemod.toxin_purifier.title": "Toxin Purifier",
   "advancements.slimearisemod.toxin_purifier.description": "Feed a poisonous potato to a Farmland Slime to purify it",
   "advancements.slimearisemod.guardian_of_the_soil.title": "Guardian of the Soil",
-  "advancements.slimearisemod.guardian_of_the_soil.description": "Prevent farmland from being trampled using a Farmland Slime's Soil Protection"
+  "advancements.slimearisemod.guardian_of_the_soil.description": "Prevent farmland from being trampled using a Farmland Slime's Soil Protection",
+
+  "advancements.slimearisemod.craft_slime_bottle.title": "Emergency Airbag",
+  "advancements.slimearisemod.craft_slime_bottle.description": "Craft a Slime Bottle",
+  "advancement.slimearisemod.craft_slime_solvent.title": "Slime Dissolution",
+  "advancement.slimearisemod.craft_slime_solvent.description": "Craft a Slime Solvent"
 }

@@ -73,14 +73,14 @@ public class StickyTorchItem extends BlockItem implements ProjectileItem {
         return projectile;
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        tooltipComponents.add(
-                Component.translatable("item.slimearisemod.sticky_torch.tooltip").withStyle(ChatFormatting.GREEN)
-        );
-        tooltipComponents.add(
-                Component.translatable("item.slimearisemod.sticky_torch.tooltip2").withStyle(ChatFormatting.GRAY)
-        );
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-    }
+//    @Override
+//    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+//        tooltipComponents.add(
+//                Component.translatable("item.slimearisemod.sticky_torch.tooltip").withStyle(ChatFormatting.GREEN)
+//        );
+//        tooltipComponents.add(
+//                Component.translatable("item.slimearisemod.sticky_torch.tooltip2").withStyle(ChatFormatting.GRAY)
+//        );
+//        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+//    }
 }

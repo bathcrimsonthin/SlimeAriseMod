@@ -55,12 +55,12 @@ public class SlimeSolventItem extends Item implements ProjectileItem {
         return InteractionResultHolder.sidedSuccess(itemStack, level.isClientSide());
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        tooltipComponents.add(Component.translatable("tooltip.slimearisemod.slime_solvent.1").withStyle(ChatFormatting.GREEN));
-//        tooltipComponents.add(Component.translatable("tooltip.slimearisemod.slime_solvent.2").withStyle(ChatFormatting.DARK_AQUA));
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-    }
+//    @Override
+//    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+//        tooltipComponents.add(Component.translatable("tooltip.slimearisemod.slime_solvent.1").withStyle(ChatFormatting.GREEN));
+////        tooltipComponents.add(Component.translatable("tooltip.slimearisemod.slime_solvent.2").withStyle(ChatFormatting.DARK_AQUA));
+//        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+//    }
 
     @Override
     public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
