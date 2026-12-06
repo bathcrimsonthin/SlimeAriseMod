@@ -61,6 +61,9 @@
   "entity.slimearisemod.mini_slime_rain_cloud": "小さなスライム雨雲",
   "entity.slimearisemod.rising_cloud_slime": "浮上する雲スライムブロック",
 
+  "entity.slimearisemod.farmland_slime": "耕地スライム",
+  "item.slimearisemod.farmland_slime_spawn_egg": "耕地スライムのスポーンエッグ",
+
   "item.slimearisemod.blaze_slime_spawn_egg": "ブレイズスライムのスポーンエッグ",
   "item.slimearisemod.rabbit_slime_spawn_egg": "バニースライムのスポーンエッグ",
   "item.slimearisemod.bomb_slime_spawn_egg": "ボムスライムのスポーンエッグ",
@@ -161,5 +164,13 @@
   "advancements.slimearisemod.use_cloud_slime_ball.title": "ポケットサイズの積乱雲",
   "advancements.slimearisemod.use_cloud_slime_ball.description": "雲スライムボールを投げて使う",
   "advancements.slimearisemod.craft_cloud_slime_block.title": "空へ昇る弾力",
-  "advancements.slimearisemod.craft_cloud_slime_block.description": "雲スライムブロックをクラフトする"
+  "advancements.slimearisemod.craft_cloud_slime_block.description": "雲スライムブロックをクラフトする",
+
+  "effect.slimearisemod.soil_protection": "土壌の加護",
+  "advancements.slimearisemod.angels_share.title": "天使のわけまえ",
+  "advancements.slimearisemod.angels_share.description": "耕地スライムに育ったジャガイモをつまみ食いさせて植え直させる（収量は1つ減るが毒ジャガイモが混ざらなくなる）",
+  "advancements.slimearisemod.toxin_purifier.title": "毒抜きの胃袋",
+  "advancements.slimearisemod.toxin_purifier.description": "耕地スライムに青白い毒ジャガイモを食べさせて浄化する",
+  "advancements.slimearisemod.guardian_of_the_soil.title": "畑の守護者",
+  "advancements.slimearisemod.guardian_of_the_soil.description": "耕地スライムの土壌の加護によって耕地の踏み荒らしを防ぐ"
 }

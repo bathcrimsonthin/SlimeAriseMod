@@ -4,6 +4,7 @@ import com.bathcrimsonthin.slimearisemod.advancement.ModCriteria;
 import com.bathcrimsonthin.slimearisemod.advancement.ModCriteriaTriggers;
 import com.bathcrimsonthin.slimearisemod.block.ModBlocks;
 import com.bathcrimsonthin.slimearisemod.config.SlimeAriseConfig;
+import com.bathcrimsonthin.slimearisemod.effect.ModEffects;
 import com.bathcrimsonthin.slimearisemod.entity.ModEntities;
 import com.bathcrimsonthin.slimearisemod.entity.ModEntitySpawns;
 import com.bathcrimsonthin.slimearisemod.entity.SkyfallLinkManager;
@@ -46,6 +47,7 @@ public class SlimeAriseMod implements ModInitializer {
 		ModEntities.registerModEntities();
 		ModParticles.registerModParticles();
 		ModRecipes.registerRecipes();
+		ModEffects.registerModEffects();
 		ModEntitySpawns.registerSpawns();
 		ModCriteriaTriggers.registerTriggers();
 		SkyfallLinkManager.register();

@@ -1,0 +1,23 @@
+{
+  "parent": "slimearisemod:angels_share",
+  "display": {
+    "icon": {
+      "id": "minecraft:farmland"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.guardian_of_the_soil.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.guardian_of_the_soil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "protect_farmland": {
+      "trigger": "slimearisemod:farmland_protected_by_slime"
+    }
+  }
+}

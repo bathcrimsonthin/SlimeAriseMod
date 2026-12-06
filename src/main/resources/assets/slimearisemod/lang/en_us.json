@@ -62,6 +62,9 @@
   "entity.slimearisemod.mini_slime_rain_cloud": "Mini Slime Rain Cloud",
   "entity.slimearisemod.rising_cloud_slime": "Rising Cloud Slime Block",
 
+  "entity.slimearisemod.farmland_slime": "Farmland Slime",
+  "item.slimearisemod.farmland_slime_spawn_egg": "Farmland Slime Spawn Egg",
+
   "item.slimearisemod.blaze_slime_spawn_egg": "Blaze Slime Spawn Egg",
   "item.slimearisemod.rabbit_slime_spawn_egg": "Rabbit Slime Spawn Egg",
   "item.slimearisemod.bomb_slime_spawn_egg": "Bomb Slime Spawn Egg",
@@ -162,5 +165,13 @@
   "advancements.slimearisemod.use_cloud_slime_ball.title": "Pocket Thunderhead",
   "advancements.slimearisemod.use_cloud_slime_ball.description": "Throw a Cloud Slime Ball",
   "advancements.slimearisemod.craft_cloud_slime_block.title": "Upward Bounce",
-  "advancements.slimearisemod.craft_cloud_slime_block.description": "Craft a Cloud Slime Block"
+  "advancements.slimearisemod.craft_cloud_slime_block.description": "Craft a Cloud Slime Block",
+
+  "effect.slimearisemod.soil_protection": "Soil Protection",
+  "advancements.slimearisemod.angels_share.title": "Angel's Share",
+  "advancements.slimearisemod.angels_share.description": "Let a Farmland Slime nibble and replant mature potatoes (yields one fewer potato, but eliminates poisonous potatoes)",
+  "advancements.slimearisemod.toxin_purifier.title": "Toxin Purifier",
+  "advancements.slimearisemod.toxin_purifier.description": "Feed a poisonous potato to a Farmland Slime to purify it",
+  "advancements.slimearisemod.guardian_of_the_soil.title": "Guardian of the Soil",
+  "advancements.slimearisemod.guardian_of_the_soil.description": "Prevent farmland from being trampled using a Farmland Slime's Soil Protection"
 }

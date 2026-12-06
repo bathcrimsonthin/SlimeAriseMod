@@ -13,6 +13,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.StructureTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedRandomList;
 import net.minecraft.world.Difficulty;
@@ -31,6 +32,8 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.MobSpawnSettings;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
@@ -122,6 +125,66 @@ public final class ModEntitySpawns {
     }
 
     /**
+     * 耕地スライム専用スポーン判定：昼夜を問わず、村の周辺（草・耕地・土の道の上）に低確率でのみスポーン
+     */
+    public static boolean checkFarmlandSlimeVillageSpawnRules(EntityType<FarmlandSlimeEntity> type,
+                                                              ServerLevelAccessor level,
+                                                              MobSpawnType spawnType,
+                                                              BlockPos pos,
+                                                              RandomSource random) {
+        if (level.getDifficulty() == Difficulty.PEACEFUL) {
+            return false;
+        }
+        if (spawnType == MobSpawnType.SPAWNER || spawnType == MobSpawnType.COMMAND || spawnType == MobSpawnType.SPAWN_EGG) {
+            return true;
+        }
+        if (!checkOverworldEnvironmentLimits(level, spawnType, pos)) {
+            return false;
+        }
+
+        // 出現頻度を下げるため、試行の大部分をスキップ（数値を大きくするとさらにレアになります）
+        if (random.nextInt(15) != 0) {
+            return false;
+        }
+
+        // 負荷軽減のため、先に足元のブロック（草ブロック・耕地・土の道）を確認
+        BlockState belowState = level.getBlockState(pos.below());
+        boolean validGround = belowState.is(Blocks.GRASS_BLOCK)
+                || belowState.is(Blocks.FARMLAND)
+                || belowState.is(Blocks.DIRT_PATH);
+        if (!validGround) {
+            return false;
+        }
+
+        // 村の周囲（村の判定領域から半径32ブロック以内）にいるか判定
+        if (!isNearVillage(level.getLevel(), pos, 32)) {
+            return false;
+        }
+
+        return Mob.checkMobSpawnRules(type, level, spawnType, pos, random);
+    }
+
+    private static boolean isNearVillage(ServerLevel level, BlockPos pos, int marginBlocks) {
+        var structureRegistry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        var villageStructures = structureRegistry.getTag(StructureTags.VILLAGE);
+        if (villageStructures.isEmpty()) {
+            return false;
+        }
+
+        for (var holder : villageStructures.get()) {
+            var start = level.structureManager().getStructureWithPieceAt(pos, holder.value());
+            if (start.isValid()) {
+                return true;
+            }
+            var anyStart = level.structureManager().getStructureAt(pos, holder.value());
+            if (anyStart.isValid() && anyStart.getBoundingBox().inflatedBy(marginBlocks).isInside(pos)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * ネザー暗所系スライム（WitherSlime, EnderSlime, EarthSlime）の判定（ネザーモードに応じて分岐）
      */
     public static boolean checkNetherDarkOrMagmaSlimeRules(EntityType<? extends Slime> type,
@@ -197,6 +260,14 @@ public final class ModEntitySpawns {
         registerOverworldSpawnPlacement(ModEntities.BOMB_SLIME);
         registerOverworldSpawnPlacement(ModEntities.CLOUD_SLIME);
 
+        // 耕地スライム専用：昼夜不問・村の周辺でのみ低確率スポーン
+        SpawnPlacements.register(
+                ModEntities.FARMLAND_SLIME,
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                ModEntitySpawns::checkFarmlandSlimeVillageSpawnRules
+        );
+
         registerAnyLightSpawnPlacement(ModEntities.BLAZE_SLIME);
         registerAnyLightSpawnPlacement(ModEntities.END_CRYSTAL_SLIME);
         registerNetherHybridSpawnPlacement(ModEntities.WITHER_SLIME);
@@ -261,6 +332,7 @@ public final class ModEntitySpawns {
         addScaledSpawn(targetSelector, ModEntities.ENDER_SLIME, config.overworld.enderSlime);
         addScaledSpawn(targetSelector, ModEntities.EARTH_SLIME, config.overworld.earthSlime);
         addScaledSpawn(targetSelector, ModEntities.CLOUD_SLIME, config.overworld.cloudSlime);
+        addScaledSpawn(targetSelector, ModEntities.FARMLAND_SLIME, config.overworld.farmlandSlime);
     }
 
     private static void registerNetherBiomeSpawns(SlimeAriseConfig config) {
@@ -335,6 +407,7 @@ public final class ModEntitySpawns {
                 ModEntities.PUFFERFISH_SLIME,
                 ModEntities.RABBIT_SLIME,
                 ModEntities.BOMB_SLIME,
+                ModEntities.FARMLAND_SLIME,
                 ModEntities.BLAZE_SLIME,
                 ModEntities.WITHER_SLIME,
                 ModEntities.ENDER_SLIME,
@@ -360,9 +433,6 @@ public final class ModEntitySpawns {
         return getTopOnlySlimeTypes().contains(type);
     }
 
-    /**
-     * 2体のエンティティが同じ騎乗スタック（乗っている・乗られている関係）に属しているか判定する
-     */
     public static boolean isSameSlimeStack(@Nullable Entity first, @Nullable Entity second) {
         if (first == null || second == null || first == second) {
             return false;
@@ -370,10 +440,6 @@ public final class ModEntitySpawns {
         return first.isPassengerOfSameVehicle(second);
     }
 
-    /**
-     * 自然スポーン時、十分なスペースがあれば中サイズのスライム2～3匹を積み重ねてスポーンさせる
-     * （WitchSlime, StonecutterSlime, RabbitSlime は必ず最上段に配置）
-     */
     public static void tryApplySlimeStack(Slime baseSlime, ServerLevelAccessor levelAccessor, MobSpawnType spawnType) {
         if (IS_BUILDING_STACK.get()) {
             return;

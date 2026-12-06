@@ -87,9 +87,9 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
     @Override
     public void setSize(int size, boolean resetHealth) {
         super.setSize(size, resetHealth);
-        double maxHealth = (double) (size * size * 4);
+        double maxHealth = (double) (size * size);
         this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(maxHealth);
-        this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue((double) (size * 2));
+        this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue((double) (size));
         if (resetHealth) {
             this.setHealth((float) maxHealth);
         }

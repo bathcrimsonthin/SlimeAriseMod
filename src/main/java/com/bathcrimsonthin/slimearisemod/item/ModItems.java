@@ -215,6 +215,14 @@ public class ModItems {
             new BlockItem(ModBlocks.CLOUD_SLIME_BLOCK, new Item.Properties())
     );
 
+    public static final Item FARMLAND_SLIME_SPAWN_EGG = registerItem(
+            "farmland_slime_spawn_egg",
+            new SpawnEggItem(ModEntities.FARMLAND_SLIME,
+                    0x593D29, // 湿潤耕地のダークブラウン
+                    0x4B9E34, // ポテト葉のグリーン
+                    new Item.Properties())
+    );
+
     // 初期化メソッド(onInitializeから呼ぶ)
     public static void registerModItems() {
         SlimeAriseMod.LOGGER.info("Registering Mod Items for " + SlimeAriseMod.MOD_ID);

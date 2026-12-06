@@ -121,10 +121,10 @@ public class CloudSlimeBlock extends SlimeBlock {
             }
         }
 
-        // 2 tick周期で呼ばれるため、0 または 1 のどちらかで確実に10 tickに1回判定を実行する
+        // 前の雨音が途切れる前に次の再生を重ねるため 18 tick (0.9秒) 周期で再生
         long mod10 = level.getGameTime() % 10;
-        if (level.getGameTime() % 30 < 2) {
-            level.playSound(null, pos, SoundEvents.WEATHER_RAIN, SoundSource.BLOCKS, 0.35F, 1.3F);
+        if (level.getGameTime() % 18 < 2) {
+            level.playSound(null, pos, SoundEvents.WEATHER_RAIN, SoundSource.BLOCKS, 0.28F, 1.3F);
         }
 
         if (mod10 < 2) {

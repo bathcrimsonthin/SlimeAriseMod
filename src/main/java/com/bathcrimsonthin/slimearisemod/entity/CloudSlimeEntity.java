@@ -98,7 +98,7 @@ public class CloudSlimeEntity extends Slime {
     @Override
     public void setSize(int size, boolean resetHealth) {
         super.setSize(size, resetHealth);
-        double maxHealth = (double) (size * size * 4);
+        double maxHealth = (double) (size * size);
         this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(maxHealth);
         this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(0.0D);
         if (resetHealth) {

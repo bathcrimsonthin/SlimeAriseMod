@@ -111,6 +111,12 @@ public class SlimeAriseConfig {
 
         /** 地球スライムが周囲の地形（土/石/液体）に応じた特殊攻撃を行うか */
         public boolean allowEarthSlimeEnvironmentAttacks = true;
+
+        /** 耕地スライムが育ちきったポテトをつまみ食い収穫＆植え直しするか */
+        public boolean allowFarmlandSlimeNibbleReplant = true;
+
+        /** 耕地スライムが周囲の耕地の湿潤維持と踏み荒らし防止効果（土壌の加護）を付与するか */
+        public boolean allowFarmlandSlimeSoilProtection = true;
     }
 
     // --- 5. スライム種類別の湧き率（weight=0 で個別無効化） ---
@@ -144,6 +150,7 @@ public class SlimeAriseConfig {
         public SpawnEntry rabbitSlime = new SpawnEntry(70, 2, 5);
         public SpawnEntry bombSlime = new SpawnEntry(70, 2, 5);
         public SpawnEntry cloudSlime = new SpawnEntry(70, 2, 5);
+        public SpawnEntry farmlandSlime = new SpawnEntry(70, 2, 5);
 
         // ややレア枠：重み(35)で2〜4匹のグループとして出現
         public SpawnEntry witchSlime = new SpawnEntry(35, 2, 4);
@@ -246,6 +253,7 @@ public class SlimeAriseConfig {
         if (overworld == null) overworld = new OverworldSpawns();
         if (overworld.earthSlime == null) overworld.earthSlime = new SpawnEntry(35, 2, 4);
         if (overworld.cloudSlime == null) overworld.cloudSlime = new SpawnEntry(70, 2, 5);
+        if (overworld.farmlandSlime == null) overworld.farmlandSlime = new SpawnEntry(70, 2, 5);
 
         if (netherBiomeAndFortress == null) netherBiomeAndFortress = new NetherBiomeSpawns();
         if (netherBiomeAndFortress.earthSlimeNether == null) netherBiomeAndFortress.earthSlimeNether = new SpawnEntry(5, 1, 3);

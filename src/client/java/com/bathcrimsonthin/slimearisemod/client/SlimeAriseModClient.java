@@ -89,6 +89,7 @@ public class SlimeAriseModClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.THROWN_CLOUD_SLIME_BALL, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(ModEntities.MINI_SLIME_RAIN_CLOUD, MiniSlimeRainCloudRenderer::new);
 		EntityRendererRegistry.register(ModEntities.RISING_CLOUD_SLIME, RisingCloudSlimeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.FARMLAND_SLIME, FarmlandSlimeRenderer::new);
 
 		// パーティクルのファクトリ登録
 		ParticleFactoryRegistry.getInstance().register(

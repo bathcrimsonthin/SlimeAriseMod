@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
@@ -85,7 +86,7 @@ public final class SlimeRainHelper {
     }
 
     /**
-     * 雨の下にある耕地を湿らせ、農作物の成長を少しだけ早める（雲スライムブロック用）
+     * 雨の下にある耕地を湿らせ、農作物をゲーム内約1日（24,000 tick）かけて完全成長させるペースで促進する
      */
     public static void boostCropGrowthUnderRain(ServerLevel level, BlockPos cloudPos, int maxDropDistance) {
         for (int dy = 1; dy <= maxDropDistance; dy++) {
@@ -105,13 +106,12 @@ public final class SlimeRainHelper {
                 break;
             }
 
-            // 農作物のみ成長を少しだけ促進する（18%の確率で1段階進める）
+            // 10 tickごとの呼び出しに対して 0.3% (0.003F) の確率で1段階だけ成長（平均約3,333 tick/段階 ≒ 7段階で1日）
             Block block = state.getBlock();
             if (isTargetCrop(block) && block instanceof BonemealableBlock growable) {
-                if (level.random.nextFloat() < 0.18F
-                        && growable.isValidBonemealTarget(level, targetPos, state)
-                        && growable.isBonemealSuccess(level, level.random, targetPos, state)) {
-                    growable.performBonemeal(level, level.random, targetPos, state);
+                if (level.random.nextFloat() < 0.003F
+                        && growable.isValidBonemealTarget(level, targetPos, state)) {
+                    advanceCropByOneStage(level, targetPos, state, growable);
                 }
                 continue;
             }
@@ -120,6 +120,59 @@ public final class SlimeRainHelper {
             if (state.isSolidRender(level, targetPos)) {
                 break;
             }
+        }
+    }
+
+    /**
+     * 骨粉のように一気に複数段階飛ばさず、確実に1段階だけ成長させる
+     */
+    private static void advanceCropByOneStage(ServerLevel level, BlockPos pos, BlockState state, BonemealableBlock growable) {
+        if (state.getBlock() instanceof CropBlock crop) {
+            int age = crop.getAge(state);
+            int maxAge = crop.getMaxAge();
+            if (age < maxAge) {
+                level.setBlock(pos, crop.getStateForAge(age + 1), 2);
+            }
+            return;
+        }
+
+        if (state.getBlock() instanceof StemBlock && state.hasProperty(StemBlock.AGE)) {
+            int age = state.getValue(StemBlock.AGE);
+            if (age < StemBlock.MAX_AGE) {
+                level.setBlock(pos, state.setValue(StemBlock.AGE, age + 1), 2);
+            }
+            return;
+        }
+
+        if (state.getBlock() instanceof SweetBerryBushBlock && state.hasProperty(SweetBerryBushBlock.AGE)) {
+            int age = state.getValue(SweetBerryBushBlock.AGE);
+            if (age < SweetBerryBushBlock.MAX_AGE) {
+                level.setBlock(pos, state.setValue(SweetBerryBushBlock.AGE, age + 1), 2);
+            }
+            return;
+        }
+
+        if (state.getBlock() instanceof CocoaBlock && state.hasProperty(CocoaBlock.AGE)) {
+            int age = state.getValue(CocoaBlock.AGE);
+            if (age < CocoaBlock.MAX_AGE) {
+                level.setBlock(pos, state.setValue(CocoaBlock.AGE, age + 1), 2);
+            }
+            return;
+        }
+
+        for (var prop : state.getProperties()) {
+            if (prop instanceof IntegerProperty intProp && prop.getName().equals("age")) {
+                int current = state.getValue(intProp);
+                int max = intProp.getPossibleValues().stream().max(Integer::compareTo).orElse(current);
+                if (current < max) {
+                    level.setBlock(pos, state.setValue(intProp, current + 1), 2);
+                }
+                return;
+            }
+        }
+
+        if (growable.isBonemealSuccess(level, level.random, pos, state)) {
+            growable.performBonemeal(level, level.random, pos, state);
         }
     }
 }

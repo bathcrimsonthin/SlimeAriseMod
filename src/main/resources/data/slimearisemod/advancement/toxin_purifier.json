@@ -1,0 +1,23 @@
+{
+  "parent": "slimearisemod:angels_share",
+  "display": {
+    "icon": {
+      "id": "minecraft:poisonous_potato"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.toxin_purifier.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.toxin_purifier.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "purify_potato": {
+      "trigger": "slimearisemod:farmland_slime_purify_poison_potato"
+    }
+  }
+}

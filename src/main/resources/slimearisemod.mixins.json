@@ -23,7 +23,8 @@
 		"ProjectileImpactMixin",
 		"ThrownPotionMixin",
 		"WitherSkullMixin",
-		"AbstractHurtingProjectileMixin"
+		"AbstractHurtingProjectileMixin",
+		"FarmBlockTrampleMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

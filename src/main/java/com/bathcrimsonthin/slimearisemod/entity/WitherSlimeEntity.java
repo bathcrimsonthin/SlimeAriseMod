@@ -15,6 +15,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PowerableMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.projectile.WitherSkull;
@@ -40,6 +41,12 @@ public class WitherSlimeEntity extends Slime implements PowerableMob {
     @Override
     protected ParticleOptions getParticleType() {
         return new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(ModItems.WITHER_SLIME_BALL));
+    }
+
+    @Override
+    public void setSize(int size, boolean resetHealth) {
+        super.setSize(size, resetHealth);
+        this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue((double) (size * 2));
     }
 
     // HPが最大値の半分以下になるとウィザーアーマー状態になる

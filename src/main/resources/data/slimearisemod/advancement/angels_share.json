@@ -1,0 +1,23 @@
+{
+  "parent": "slimearisemod:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:potato"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.angels_share.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.angels_share.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "nibble_replant": {
+      "trigger": "slimearisemod:farmland_slime_nibble_replant"
+    }
+  }
+}
