@@ -1,6 +1,7 @@
 package com.bathcrimsonthin.slimearisemod.mixin;
 
 import com.bathcrimsonthin.slimearisemod.entity.AlliedSlimeHelper;
+import com.bathcrimsonthin.slimearisemod.entity.EndCrystalSlimeEntity;
 import com.bathcrimsonthin.slimearisemod.entity.PufferfishSlimeEntity;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -69,6 +70,12 @@ public abstract class SlimeAllyMixin implements AlliedSlimeHelper.AlliedSlimeAcc
 
     @Unique
     private boolean slimearisemod$shouldIgnoreTarget(Slime self, LivingEntity target) {
+        if (this.slimearisemod$allyOwnerUuid == null) {
+            return false;
+        }
+        if (self instanceof EndCrystalSlimeEntity) {
+            return true;
+        }
         return target instanceof Player
                 || PufferfishSlimeEntity.isEndCrystalSlime(target)
                 || AlliedSlimeHelper.shouldProtectTarget(self, target);

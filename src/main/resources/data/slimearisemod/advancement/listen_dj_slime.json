@@ -1,0 +1,23 @@
+{
+  "parent": "slimearisemod:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:jukebox"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.listen_dj_slime.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.listen_dj_slime.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "listen_dj": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

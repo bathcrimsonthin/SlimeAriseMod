@@ -49,6 +49,7 @@ public class ModItemGroups {
                         output.accept(ModItems.END_CRYSTAL_SLIME_SPAWN_EGG);
                         output.accept(ModItems.CLOUD_SLIME_SPAWN_EGG);
                         output.accept(ModItems.FARMLAND_SLIME_SPAWN_EGG);
+                        output.accept(ModItems.DJ_SLIME_SPAWN_EGG);
                         output.accept(ModItems.KING_SLIME_SPAWN_EGG);
                     })
                     .build()

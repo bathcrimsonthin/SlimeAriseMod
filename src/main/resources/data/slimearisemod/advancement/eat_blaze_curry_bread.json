@@ -1,0 +1,28 @@
+{
+  "parent": "slimearisemod:eat_blaze_slime_ball",
+  "display": {
+    "icon": {
+      "id": "slimearisemod:blaze_curry_bread"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.eat_blaze_curry_bread.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.eat_blaze_curry_bread.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "eat_curry_bread": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "slimearisemod:blaze_curry_bread"
+        }
+      }
+    }
+  }
+}

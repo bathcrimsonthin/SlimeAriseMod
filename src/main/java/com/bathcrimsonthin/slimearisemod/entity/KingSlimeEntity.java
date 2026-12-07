@@ -82,7 +82,12 @@ public class KingSlimeEntity extends Slime {
             () -> ModEntities.ENDER_SLIME,
             () -> ModEntities.PUFFERFISH_SLIME,
             () -> ModEntities.STONECUTTER_SLIME,
-            () -> ModEntities.WITHER_SLIME
+            () -> ModEntities.WITHER_SLIME,
+            () -> ModEntities.EARTH_SLIME,
+            () -> ModEntities.END_CRYSTAL_SLIME,
+            () -> ModEntities.CLOUD_SLIME,
+            () -> ModEntities.FARMLAND_SLIME,
+            () -> ModEntities.DJ_SLIME
     );
 
     private final ServerBossEvent mainBossEvent = new ServerBossEvent(

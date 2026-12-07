@@ -80,7 +80,8 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
         this.goalSelector.addGoal(5, new SlimeKeepOnJumpingGoal(this));
 
         this.targetSelector.addGoal(1, new SlimeHurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::isAngryAt));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
+                target -> !AlliedSlimeHelper.isAlliedSlime(this) && this.isAngryAt(target)));
         this.targetSelector.addGoal(3, new ResetUniversalAngerTargetGoal<>(this, false));
     }
 
@@ -104,6 +105,18 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
         super.tick();
 
         if (!this.level().isClientSide && this.level() instanceof ServerLevel serverLevel) {
+            // 味方召喚個体は敵対・自爆を一切行わず、無差別回復ビームのみに専念する
+            if (AlliedSlimeHelper.isAlliedSlime(this)) {
+                if (this.getTarget() != null) {
+                    this.setTarget(null);
+                }
+                if (this.isAngry()) {
+                    this.stopBeingAngry();
+                }
+                this.tickHealingBeam(serverLevel);
+                return;
+            }
+
             this.updatePersistentAnger(serverLevel, true);
 
             // 攻撃対象がクリエイティブ・スペクテイター等で攻撃不可になった場合はターゲット解除
@@ -204,7 +217,7 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
      * 鉄格子（檻）に覆われているため通常のエンドクリスタル(6.0F)より威力が減衰している
      */
     private void detonateLikeEndCrystal(ServerLevel level) {
-        if (this.detonated) {
+        if (this.detonated || AlliedSlimeHelper.isAlliedSlime(this)) {
             return;
         }
         this.detonated = true;
@@ -263,6 +276,11 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
                         12, 0.35D, 0.35D, 0.35D, 0.15D);
             }
 
+            // 味方個体は被弾しても敵対・爆発しない
+            if (AlliedSlimeHelper.isAlliedSlime(this)) {
+                return true;
+            }
+
             // クリエイティブ・スペクテイター等の攻撃不可対象（canAttack == false）には敵対・爆発しない
             if (attacker instanceof LivingEntity living
                     && this.canAttack(living)
@@ -299,6 +317,9 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
 
     @Override
     public void startPersistentAngerTimer() {
+        if (AlliedSlimeHelper.isAlliedSlime(this)) {
+            return;
+        }
         this.setRemainingPersistentAngerTime(PERSISTENT_ANGER_TIME.sample(this.random));
     }
 
@@ -355,6 +376,9 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
 
         @Override
         public boolean canUse() {
+            if (AlliedSlimeHelper.isAlliedSlime(this.slime)) {
+                return false;
+            }
             LivingEntity target = this.slime.getTarget();
             return target != null && target.isAlive() && this.slime.canAttack(target);
         }
@@ -367,6 +391,9 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
 
         @Override
         public boolean canContinueToUse() {
+            if (AlliedSlimeHelper.isAlliedSlime(this.slime)) {
+                return false;
+            }
             LivingEntity target = this.slime.getTarget();
             if (target == null || !target.isAlive() || !this.slime.canAttack(target)) {
                 return false;
@@ -441,6 +468,9 @@ public class EndCrystalSlimeEntity extends Slime implements NeutralMob {
 
         @Override
         public boolean canUse() {
+            if (AlliedSlimeHelper.isAlliedSlime(this.slime)) {
+                return false;
+            }
             int lastHurtTimestamp = this.slime.getLastHurtByMobTimestamp();
             LivingEntity attacker = this.slime.getLastHurtByMob();
             if (lastHurtTimestamp == this.timestamp || attacker == null) {

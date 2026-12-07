@@ -3,12 +3,11 @@ package com.bathcrimsonthin.slimearisemod.item;
 import com.bathcrimsonthin.slimearisemod.SlimeAriseMod;
 import com.bathcrimsonthin.slimearisemod.block.ModBlocks;
 import com.bathcrimsonthin.slimearisemod.entity.ModEntities;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.DispenserBlock;
 
 public class ModItems {
@@ -31,21 +30,8 @@ public class ModItems {
                             .build()
             )));
 
-//    public static final Item DUMMY_BOMB_SLIME_BALL = Registry.register(
-//            BuiltInRegistries.ITEM,
-//            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "dummy_bomb_slime_ball"),
-//            new Item(new Item.Properties())
-//    );
-
     public static final Item WITCH_SLIME_BALL = registerItem(
-            "witch_slime_ball", new WitchSlimeBallItem(new Item.Properties()
-//                    .food(new FoodProperties.Builder()
-////                            .nutrition(0)
-////                            .saturationModifier(0)
-////                            .alwaysEdible()
-//                            .build()
-//            )
-            ));
+            "witch_slime_ball", new WitchSlimeBallItem(new Item.Properties()));
 
     public static final Item ENDER_SLIME_BALL = registerItem(
             "ender_slime_ball",
@@ -81,7 +67,6 @@ public class ModItems {
             new SlimePuddingItem(
                     new Item.Properties()
                             .food(SlimePuddingItem.SLIME_PUDDING_FOOD)
-//                            .stacksTo(16)
             )
     );
 
@@ -186,8 +171,8 @@ public class ModItems {
     public static final Item EARTH_SLIME_SPAWN_EGG = registerItem(
             "earth_slime_spawn_egg",
             new SpawnEggItem(ModEntities.EARTH_SLIME,
-                    0x0B1026, // 宇宙外殻の濃紺
-                    0x3A82F6, // 地球の海ブルー
+                    0x2E74E6, // 地球の海ブルー
+                    0x3CA84B, // 大陸のグリーン
                     new Item.Properties())
     );
 
@@ -231,6 +216,14 @@ public class ModItems {
                     .rarity(Rarity.UNCOMMON))
     );
 
+    public static final Item DJ_SLIME_SPAWN_EGG = registerItem(
+            "dj_slime_spawn_egg",
+            new SpawnEggItem(ModEntities.DJ_SLIME,
+                    0x51A03E, // スライムグリーン
+                    0x6E4226, // ジュークボックスのブラウン
+                    new Item.Properties())
+    );
+
     // 初期化メソッド(onInitializeから呼ぶ)
     public static void registerModItems() {
         SlimeAriseMod.LOGGER.info("Registering Mod Items for " + SlimeAriseMod.MOD_ID);
@@ -239,10 +232,5 @@ public class ModItems {
         DispenserBlock.registerProjectileBehavior(ModItems.STICKY_TORCH);
         DispenserBlock.registerProjectileBehavior(ModItems.SLIME_BOTTLE);
         DispenserBlock.registerProjectileBehavior(ModItems.SLIME_SOLVENT);
-
-//        // クリエイティブタブへの追加(後で専用タブに変更)
-//        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
-//            entries.accept(BLAZE_SLIME_BALL);
-//        });
     }
 }

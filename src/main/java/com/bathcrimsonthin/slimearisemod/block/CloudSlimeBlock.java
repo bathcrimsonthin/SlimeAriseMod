@@ -96,6 +96,30 @@ public class CloudSlimeBlock extends SlimeBlock {
         return aboveState.isAir() || aboveState.canBeReplaced();
     }
 
+    /**
+     * 8x8グリッドの基準点、または北西の端にあるブロックのみを音源にする
+     * （巨大に連結しても無音エリアができず、密集しても音が重ならない）
+     */
+    private boolean shouldPlayRainSound(ServerLevel level, BlockPos pos) {
+        int modX = Math.floorMod(pos.getX(), 8);
+        int modZ = Math.floorMod(pos.getZ(), 8);
+
+        // 1. 8の倍数のグリッド座標なら無条件で音源にする
+        if (modX == 0 && modZ == 0) {
+            return true;
+        }
+
+        // 2. 小規模配置やグリッドの端切れ（8の倍数地点が隣にない場合）は、北西端を代表にする
+        boolean hasWest = (modX != 0) && isActiveRainBlock(level, pos.west());
+        boolean hasNorth = (modZ != 0) && isActiveRainBlock(level, pos.north());
+        return !hasWest && !hasNorth;
+    }
+
+    private boolean isActiveRainBlock(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.is(this) && state.getValue(POWERED);
+    }
+
     private void performBlockSlimeRain(ServerLevel level, BlockPos pos) {
         int maxDrop = 10;
         int actualBottomY = pos.getY() - maxDrop;
@@ -121,18 +145,18 @@ public class CloudSlimeBlock extends SlimeBlock {
             }
         }
 
-        // 前の雨音が途切れる前に次の再生を重ねるため 18 tick (0.9秒) 周期で再生
-        long mod10 = level.getGameTime() % 10;
-        if (level.getGameTime() % 18 < 2) {
-            level.playSound(null, pos, SoundEvents.WEATHER_RAIN, SoundSource.BLOCKS, 0.28F, 1.3F);
+        // 20 tick (1.0秒) 周期で取りこぼしなく再生し、前の雨音と滑らかに繋げる
+        long halfTick = level.getGameTime() / 2;
+        if (halfTick % 10 == 0 && shouldPlayRainSound(level, pos)) {
+            level.playSound(null, pos, SoundEvents.WEATHER_RAIN, SoundSource.BLOCKS, 0.22F, 1.3F);
         }
 
-        if (mod10 < 2) {
+        if (halfTick % 5 == 0) {
             AABB rainBox = new AABB(
                     pos.getX(), actualBottomY, pos.getZ(),
                     pos.getX() + 1.0D, pos.getY(), pos.getZ() + 1.0D
             );
-            boolean applyDamage = (level.getGameTime() % 20 < 2);
+            boolean applyDamage = (halfTick % 10 == 0);
             SlimeRainHelper.applyRainEffectsToEntities(
                     level, rainBox, null, 1,
                     0.0F,

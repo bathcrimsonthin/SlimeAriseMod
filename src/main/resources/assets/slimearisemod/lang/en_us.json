@@ -22,6 +22,13 @@
   "block.slimearisemod.slime_cushion": "Slime Cushion",
   "block.slimearisemod.cloud_slime_block": "Cloud Slime Block",
 
+  "entity.slimearisemod.dj_slime": "DJ Slime",
+  "item.slimearisemod.dj_slime_spawn_egg": "DJ Slime Spawn Egg",
+  "advancements.slimearisemod.listen_dj_slime.title": "Feel the Beat",
+  "advancements.slimearisemod.listen_dj_slime.description": "Receive a music buff from a DJ Slime",
+  "advancements.slimearisemod.insert_dj_slime_disc.title": "Track Request",
+  "advancements.slimearisemod.insert_dj_slime_disc.description": "Insert a music disc into a DJ Slime",
+
   "tooltip.slimearisemod.hold_shift": "Hold Shift for details",
 
   "tooltip.slimearisemod.blaze_slime_ball": "[Eat] Auto-fires fireballs from your mouth",
@@ -46,7 +53,7 @@
   "tooltip.slimearisemod.witch_slime_ball": "[Craft/Use] Material for quick brewing and solvent",
   "tooltip.slimearisemod.witch_slime_ball.detail1": "Used to craft Lingering Potions and Slime Solvent without a brewing stand",
 
-  "tooltip.slimearisemod.cloud_slime_ball": "[Throw] Spawns a cloud that lifts hit enemies skyward",
+  "tooltip.slimearisemod.cloud_slime_ball": "[Throw] Spawns a cloud that slows hit enemies down",
   "tooltip.slimearisemod.cloud_slime_block": "[Place] Rains down slime",
   "tooltip.slimearisemod.cloud_slime_block.detail1": "Slows down mobs directly beneath it",
   "tooltip.slimearisemod.cloud_slime_block.detail2": "Accelerates crop growth directly beneath it",
@@ -133,6 +140,8 @@
   "advancements.slimearisemod.kill_blaze_slime.description": "Defeat a Blaze Slime",
   "advancements.slimearisemod.eat_blaze_slime_ball.title": "Fiery Snack",
   "advancements.slimearisemod.eat_blaze_slime_ball.description": "Eat a Blaze Slimeball",
+  "advancements.slimearisemod.eat_blaze_curry_bread.title": "Human Flamethrower",
+  "advancements.slimearisemod.eat_blaze_curry_bread.description": "Eat a Blaze Curry Bread",
 
   "advancements.slimearisemod.kill_rabbit_slime.title": "Hoppy Slime",
   "advancements.slimearisemod.kill_rabbit_slime.description": "Defeat a Rabbit Slime",
@@ -204,5 +213,7 @@
   "advancements.slimearisemod.craft_slime_bottle.title": "Emergency Airbag",
   "advancements.slimearisemod.craft_slime_bottle.description": "Craft a Slime Bottle",
   "advancement.slimearisemod.craft_slime_solvent.title": "Slime Dissolution",
-  "advancement.slimearisemod.craft_slime_solvent.description": "Craft a Slime Solvent"
+  "advancement.slimearisemod.craft_slime_solvent.description": "Craft a Slime Solvent",
+
+  "entity.slimearisemod.dj_slime.dislike_disc": "The DJ Slime doesn't seem to vibe with this disc..."
 }

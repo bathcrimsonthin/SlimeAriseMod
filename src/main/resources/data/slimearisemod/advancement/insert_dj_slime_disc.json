@@ -1,0 +1,23 @@
+{
+  "parent": "slimearisemod:listen_dj_slime",
+  "display": {
+    "icon": {
+      "id": "minecraft:music_disc_cat"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.insert_dj_slime_disc.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.insert_dj_slime_disc.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "insert_disc": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

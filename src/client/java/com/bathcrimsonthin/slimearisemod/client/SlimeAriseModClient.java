@@ -6,6 +6,7 @@ import com.bathcrimsonthin.slimearisemod.client.model.*;
 import com.bathcrimsonthin.slimearisemod.client.particle.BlazeSlimeParticle;
 import com.bathcrimsonthin.slimearisemod.client.particle.SlimeRainParticle;
 import com.bathcrimsonthin.slimearisemod.client.renderer.*;
+import com.bathcrimsonthin.slimearisemod.client.sound.DjSlimeSoundInstance;
 import com.bathcrimsonthin.slimearisemod.entity.ModEntities;
 import com.bathcrimsonthin.slimearisemod.item.ModItems;
 import com.bathcrimsonthin.slimearisemod.particle.ModParticles;
@@ -91,6 +92,7 @@ public class SlimeAriseModClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.MINI_SLIME_RAIN_CLOUD, MiniSlimeRainCloudRenderer::new);
 		EntityRendererRegistry.register(ModEntities.RISING_CLOUD_SLIME, RisingCloudSlimeRenderer::new);
 		EntityRendererRegistry.register(ModEntities.FARMLAND_SLIME, FarmlandSlimeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.DJ_SLIME, DjSlimeRenderer::new);
 
 		// パーティクルのファクトリ登録
 		ParticleFactoryRegistry.getInstance().register(
@@ -116,6 +118,7 @@ public class SlimeAriseModClient implements ClientModInitializer {
 		EntityModelLayerRegistry.registerModelLayer(WitherSlimeModel.ARMOR_LAYER, WitherSlimeModel::createArmorLayer);
 		EntityModelLayerRegistry.registerModelLayer(KingSlimeModel.INNER_LAYER, KingSlimeModel::createInnerBodyLayer);
 		EntityModelLayerRegistry.registerModelLayer(KingSlimeModel.OUTER_LAYER, KingSlimeModel::createOuterBodyLayer);
+		EntityModelLayerRegistry.registerModelLayer(DJSlimeModel.LAYER_LOCATION, DJSlimeModel::createBodyLayer);
 
 		// 粘着たいまつの炎・透過部分を正しく描画する
 		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.STICKY_TORCH, RenderType.cutout());
@@ -166,6 +169,8 @@ public class SlimeAriseModClient implements ClientModInitializer {
 
 			matrices.popPose();
 		});
+
+		DjSlimeSoundInstance.register();
 	}
 
 	/**

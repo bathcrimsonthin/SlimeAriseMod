@@ -285,6 +285,17 @@ public class ModEntities {
                     .build("farmland_slime")
     );
 
+    public static final EntityType<DjSlimeEntity> DJ_SLIME = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "dj_slime"),
+            EntityType.Builder.of(DjSlimeEntity::new, MobCategory.MONSTER)
+                    .sized(0.5202F, 0.5202F)
+                    .eyeHeight(0.325F)
+                    .spawnDimensionsScale(4.0F)
+                    .clientTrackingRange(10)
+                    .build("dj_slime")
+    );
+
     public static void registerModEntities() {
         SlimeAriseMod.LOGGER.info("Registering Mod Entities for " + SlimeAriseMod.MOD_ID);
 
@@ -302,5 +313,6 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(END_CRYSTAL_SLIME, EndCrystalSlimeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CLOUD_SLIME, CloudSlimeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(FARMLAND_SLIME, FarmlandSlimeEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(DJ_SLIME, DjSlimeEntity.createAttributes());
     }
 }

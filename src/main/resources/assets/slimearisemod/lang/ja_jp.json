@@ -22,6 +22,13 @@
   "block.slimearisemod.slime_cushion": "スライムクッション",
   "block.slimearisemod.cloud_slime_block": "雲スライムブロック",
 
+  "entity.slimearisemod.dj_slime": "DJスライム",
+  "item.slimearisemod.dj_slime_spawn_egg": "DJスライムのスポーンエッグ",
+  "advancements.slimearisemod.listen_dj_slime.title": "ビートに身を任せて",
+  "advancements.slimearisemod.listen_dj_slime.description": "DJスライムの音楽によるバフ効果を受ける",
+  "advancements.slimearisemod.insert_dj_slime_disc.title": "リクエスト曲",
+  "advancements.slimearisemod.insert_dj_slime_disc.description": "DJスライムにレコードを入れる",
+
   "tooltip.slimearisemod.hold_shift": "Shiftキーで詳細を表示",
 
   "tooltip.slimearisemod.blaze_slime_ball": "[食] 口から火球を自動連射",
@@ -46,7 +53,7 @@
   "tooltip.slimearisemod.witch_slime_ball": "[クラフト/使用] 簡易醸造・溶解液の素材",
   "tooltip.slimearisemod.witch_slime_ball.detail1": "醸造台なしで残留ポーションや粘液溶解液を作成できる",
 
-  "tooltip.slimearisemod.cloud_slime_ball": "[投] 当たった敵を上空へ浮かせる雲を発生",
+  "tooltip.slimearisemod.cloud_slime_ball": "[投] 当たった敵にスライムの雨を降らせる雲を発生",
   "tooltip.slimearisemod.cloud_slime_block": "[設置] スライムの雨を降らせる",
   "tooltip.slimearisemod.cloud_slime_block.detail1": "直下のモブの移動速度を低下",
   "tooltip.slimearisemod.cloud_slime_block.detail2": "直下の作物の成長を促進",
@@ -133,6 +140,8 @@
   "advancements.slimearisemod.kill_blaze_slime.description": "ブレイズスライムを討伐する",
   "advancements.slimearisemod.eat_blaze_slime_ball.title": "燃えるおやつ",
   "advancements.slimearisemod.eat_blaze_slime_ball.description": "ブレイズスライムボールを食べる",
+  "advancements.slimearisemod.eat_blaze_curry_bread.title": "人間火炎放射器",
+  "advancements.slimearisemod.eat_blaze_curry_bread.description": "ブレイズカレーパンを食べる",
 
   "advancements.slimearisemod.kill_rabbit_slime.title": "ぴょんぴょんスライム",
   "advancements.slimearisemod.kill_rabbit_slime.description": "ウサギスライムを討伐する",
@@ -204,5 +213,7 @@
   "advancements.slimearisemod.craft_slime_bottle.title": "緊急エアバッグ",
   "advancements.slimearisemod.craft_slime_bottle.description": "スライム入り瓶を作成する",
   "advancement.slimearisemod.craft_slime_solvent.title": "粘液溶解",
-  "advancement.slimearisemod.craft_slime_solvent.description": "粘液溶解液を作成する"
+  "advancement.slimearisemod.craft_slime_solvent.description": "粘液溶解液を作成する",
+
+  "entity.slimearisemod.dj_slime.dislike_disc": "DJスライムはこのレコードの気分ではないようだ…"
 }

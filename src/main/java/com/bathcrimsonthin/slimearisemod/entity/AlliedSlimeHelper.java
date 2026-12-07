@@ -101,6 +101,14 @@ public final class AlliedSlimeHelper {
             return;
         }
 
+        // 味方のエンドクリスタルスライムは戦闘ターゲットを持たず回復ビームに専念する
+        if (slime instanceof EndCrystalSlimeEntity) {
+            if (slime.getTarget() != null) {
+                slime.setTarget(null);
+            }
+            return;
+        }
+
         LivingEntity currentTarget = slime.getTarget();
         if (currentTarget != null && !isValidEnemy(slime, currentTarget)) {
             slime.setTarget(null);

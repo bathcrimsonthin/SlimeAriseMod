@@ -125,7 +125,8 @@ public final class ModEntitySpawns {
     }
 
     /**
-     * 耕地スライム専用スポーン判定：昼夜を問わず、村の周辺（草・耕地・土の道の上）に低確率でのみスポーン
+     * 耕地スライム専用スポーン判定：
+     * 暗所かつ夜間の「耕地の上・周辺3ブロック以内」または「村の周辺（半径32ブロック以内）」にスポーン
      */
     public static boolean checkFarmlandSlimeVillageSpawnRules(EntityType<FarmlandSlimeEntity> type,
                                                               ServerLevelAccessor level,
@@ -142,26 +143,46 @@ public final class ModEntitySpawns {
             return false;
         }
 
-        // 出現頻度を下げるため、試行の大部分をスキップ（数値を大きくするとさらにレアになります）
-        if (random.nextInt(15) != 0) {
+        // 夜間にのみ自然スポーン
+        if (!level.getLevel().isNight()) {
             return false;
         }
 
-        // 負荷軽減のため、先に足元のブロック（草ブロック・耕地・土の道）を確認
+        // 光源チェック（明るく照らされた場所には湧かない）
+        if (!MobSpawnType.ignoresLightRequirements(spawnType) && !isDarkEnoughForConfig(level, pos, random)) {
+            return false;
+        }
+
+        BlockState atState = level.getBlockState(pos);
         BlockState belowState = level.getBlockState(pos.below());
-        boolean validGround = belowState.is(Blocks.GRASS_BLOCK)
-                || belowState.is(Blocks.FARMLAND)
-                || belowState.is(Blocks.DIRT_PATH);
-        if (!validGround) {
+
+        // 耕地の上（耕地は高さ15/16のため pos 自体が耕地になる場合も考慮）
+        boolean onFarmland = atState.is(Blocks.FARMLAND) || belowState.is(Blocks.FARMLAND);
+        // 耕地以外の有効な足場（草ブロック・土の道）
+        boolean onValidGround = belowState.is(Blocks.GRASS_BLOCK) || belowState.is(Blocks.DIRT_PATH);
+
+        if (!onFarmland && !onValidGround) {
             return false;
         }
 
-        // 村の周囲（村の判定領域から半径32ブロック以内）にいるか判定
-        if (!isNearVillage(level.getLevel(), pos, 32)) {
+        // OR条件：(1) 耕地の上または周囲3ブロック以内に耕地がある OR (2) 村の周辺（半径32ブロック以内）にいる
+        boolean inOrNearFarmland = onFarmland || isNearFarmland(level, pos, 3);
+        if (!inOrNearFarmland && !isNearVillage(level.getLevel(), pos, 32)) {
             return false;
         }
 
         return Mob.checkMobSpawnRules(type, level, spawnType, pos, random);
+    }
+
+    private static boolean isNearFarmland(ServerLevelAccessor level, BlockPos center, int radius) {
+        for (BlockPos checkPos : BlockPos.betweenClosed(
+                center.offset(-radius, -1, -radius),
+                center.offset(radius, 1, radius))) {
+            if (level.getBlockState(checkPos).is(Blocks.FARMLAND)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean isNearVillage(ServerLevel level, BlockPos pos, int marginBlocks) {
@@ -259,8 +280,9 @@ public final class ModEntitySpawns {
         registerOverworldSpawnPlacement(ModEntities.RABBIT_SLIME);
         registerOverworldSpawnPlacement(ModEntities.BOMB_SLIME);
         registerOverworldSpawnPlacement(ModEntities.CLOUD_SLIME);
+        registerOverworldSpawnPlacement(ModEntities.DJ_SLIME);
 
-        // 耕地スライム専用：昼夜不問・村の周辺でのみ低確率スポーン
+        // 耕地スライム専用：暗所かつ夜間の耕地周辺・村周辺にスポーン
         SpawnPlacements.register(
                 ModEntities.FARMLAND_SLIME,
                 SpawnPlacementTypes.ON_GROUND,
@@ -333,6 +355,7 @@ public final class ModEntitySpawns {
         addScaledSpawn(targetSelector, ModEntities.EARTH_SLIME, config.overworld.earthSlime);
         addScaledSpawn(targetSelector, ModEntities.CLOUD_SLIME, config.overworld.cloudSlime);
         addScaledSpawn(targetSelector, ModEntities.FARMLAND_SLIME, config.overworld.farmlandSlime);
+        addScaledSpawn(targetSelector, ModEntities.DJ_SLIME, config.overworld.djSlime);
     }
 
     private static void registerNetherBiomeSpawns(SlimeAriseConfig config) {
@@ -408,6 +431,7 @@ public final class ModEntitySpawns {
                 ModEntities.RABBIT_SLIME,
                 ModEntities.BOMB_SLIME,
                 ModEntities.FARMLAND_SLIME,
+                ModEntities.DJ_SLIME,
                 ModEntities.BLAZE_SLIME,
                 ModEntities.WITHER_SLIME,
                 ModEntities.ENDER_SLIME,
