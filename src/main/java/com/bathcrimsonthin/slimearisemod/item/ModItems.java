@@ -54,6 +54,7 @@ public class ModItems {
                     new Item.Properties()
                             .rarity(Rarity.EPIC)
                             .attributes(SwordItem.createAttributes(SlimySwordItem.SLIMY_TIER, 6, -2.4F))
+                            .fireResistant() // ドロップ時に燃えがち
             )
     );
 
@@ -223,6 +224,9 @@ public class ModItems {
                     0x6E4226, // ジュークボックスのブラウン
                     new Item.Properties())
     );
+
+    public static final Item DOWSING_SLIME = registerItem("dowsing_slime",
+            new DowsingSlimeItem(new Item.Properties().durability(64)));
 
     // 初期化メソッド(onInitializeから呼ぶ)
     public static void registerModItems() {

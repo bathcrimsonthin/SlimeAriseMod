@@ -30,7 +30,10 @@ public final class AlliedSlimeHelper {
     }
 
     @Nullable
-    public static UUID getOwnerUuid(Entity entity) {
+    public static UUID getOwnerUuid(@Nullable Entity entity) {
+        if (entity == null) {
+            return null;
+        }
         if (entity instanceof AlliedSlimeAccess access) {
             UUID owner = access.slimearisemod$getAllyOwnerUuid();
             if (owner != null) {
@@ -44,22 +47,25 @@ public final class AlliedSlimeHelper {
         return null;
     }
 
-    public static boolean isAlliedSlime(Entity entity) {
+    public static boolean isAlliedSlime(@Nullable Entity entity) {
         return getOwnerUuid(entity) != null;
     }
 
-    public static boolean isAlliedTo(Entity slime, UUID playerUuid) {
+    public static boolean isAlliedTo(@Nullable Entity slime, UUID playerUuid) {
         UUID owner = getOwnerUuid(slime);
         return owner != null && owner.equals(playerUuid);
     }
 
-    public static boolean areSameAlliance(Entity a, Entity b) {
+    public static boolean areSameAlliance(@Nullable Entity a, @Nullable Entity b) {
         UUID ownerA = getOwnerUuid(a);
         UUID ownerB = getOwnerUuid(b);
         return ownerA != null && ownerA.equals(ownerB);
     }
 
-    public static boolean shouldProtectTarget(Entity attackerSlime, Entity victim) {
+    public static boolean shouldProtectTarget(@Nullable Entity attackerSlime, @Nullable Entity victim) {
+        if (attackerSlime == null || victim == null) {
+            return false;
+        }
         UUID owner = getOwnerUuid(attackerSlime);
         if (owner == null) {
             return false;

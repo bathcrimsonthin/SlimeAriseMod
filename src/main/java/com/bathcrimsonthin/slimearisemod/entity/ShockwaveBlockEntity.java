@@ -11,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -38,6 +39,8 @@ public class ShockwaveBlockEntity extends Entity {
     @Nullable
     private UUID ownerUuid;
     @Nullable
+    private UUID allyPlayerUuid;
+    @Nullable
     private LivingEntity cachedOwner;
 
     private static final int WAVE_DURATION = 10;
@@ -60,6 +63,7 @@ public class ShockwaveBlockEntity extends Entity {
         if (owner != null) {
             this.ownerUuid = owner.getUUID();
             this.cachedOwner = owner;
+            this.allyPlayerUuid = AlliedSlimeHelper.getOwnerUuid(owner);
         }
     }
 
@@ -121,6 +125,30 @@ public class ShockwaveBlockEntity extends Entity {
         }
     }
 
+    private boolean isProtectedVictim(@Nullable LivingEntity owner, LivingEntity victim) {
+        if (owner != null) {
+            if (victim == owner || AlliedSlimeHelper.shouldProtectTarget(owner, victim)) {
+                return true;
+            }
+            if (ModEntitySpawns.isSameSlimeStack(owner, victim)) {
+                return true;
+            }
+        }
+        // 発生源の地球スライムが消滅済みでも、召喚主プレイヤーや他の味方を誤爆から保護する
+        if (this.allyPlayerUuid != null) {
+            if (victim.getUUID().equals(this.allyPlayerUuid)) {
+                return true;
+            }
+            if (victim instanceof OwnableEntity ownable && this.allyPlayerUuid.equals(ownable.getOwnerUUID())) {
+                return true;
+            }
+            if (AlliedSlimeHelper.isAlliedTo(victim, this.allyPlayerUuid)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void applyWaveHitAtThisBlock() {
         LivingEntity owner = this.getOwner();
         // この波ブロックの天面（getY() + 1.0）から高さ 0.35 ブロック以内の薄い判定ボックス
@@ -133,13 +161,11 @@ public class ShockwaveBlockEntity extends Entity {
         List<LivingEntity> victims = this.level().getEntitiesOfClass(
                 LivingEntity.class,
                 hitBox,
-                e -> e != owner
+                e -> e.isAlive()
                         && !(e instanceof EarthSlimeEntity)
-                        && !AlliedSlimeHelper.shouldProtectTarget(owner, e)
-                        && !ModEntitySpawns.isSameSlimeStack(owner, e)
+                        && !this.isProtectedVictim(owner, e)
                         && e.onGround()
                         && e.getY() <= surfaceY + 0.25D
-                        && e.isAlive()
         );
 
         if (!victims.isEmpty()) {
@@ -174,6 +200,9 @@ public class ShockwaveBlockEntity extends Entity {
         if (compound.hasUUID("Owner")) {
             this.ownerUuid = compound.getUUID("Owner");
         }
+        if (compound.hasUUID("AllyPlayer")) {
+            this.allyPlayerUuid = compound.getUUID("AllyPlayer");
+        }
         if (compound.contains("BlockState", 10)) {
             this.entityData.set(DATA_BLOCK_STATE, NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), compound.getCompound("BlockState")));
         }
@@ -189,6 +218,9 @@ public class ShockwaveBlockEntity extends Entity {
         compound.putBoolean("DealtDamage", this.dealtDamage);
         if (this.ownerUuid != null) {
             compound.putUUID("Owner", this.ownerUuid);
+        }
+        if (this.allyPlayerUuid != null) {
+            compound.putUUID("AllyPlayer", this.allyPlayerUuid);
         }
         compound.put("BlockState", NbtUtils.writeBlockState(this.getBlockState()));
     }

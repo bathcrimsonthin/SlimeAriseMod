@@ -17,6 +17,7 @@
   "item.slimearisemod.slime_solvent": "Slime Solvent",
   "item.slimearisemod.pseudo_celestial_sphere": "Pseudo Celestial Sphere",
   "item.slimearisemod.mystery_lingering_potion": "Mystery Lingering Potion",
+  "item.slimearisemod.dowsing_slime": "Dowsing Slime",
 
   "block.slimearisemod.sticky_torch": "Sticky Torch",
   "block.slimearisemod.slime_cushion": "Slime Cushion",
@@ -30,6 +31,8 @@
   "advancements.slimearisemod.insert_dj_slime_disc.description": "Insert a music disc into a DJ Slime",
 
   "tooltip.slimearisemod.hold_shift": "Hold Shift for details",
+
+  "tooltip.slimearisemod.dowsing_slime": "[Use] Pulls you slightly toward the nearest swamp",
 
   "tooltip.slimearisemod.blaze_slime_ball": "[Eat] Auto-fires fireballs from your mouth",
   "tooltip.slimearisemod.blaze_slime_ball.detail1": "Also grants Fire Resistance while active",
@@ -50,11 +53,11 @@
 
   "tooltip.slimearisemod.pseudo_celestial_sphere": "[Use] Falls from the sky when blocking arrows and projectiles",
 
-  "tooltip.slimearisemod.witch_slime_ball": "[Craft/Use] Material for quick brewing and solvent",
+  "tooltip.slimearisemod.witch_slime_ball": "[Craft] Material for quick brewing and solvent",
   "tooltip.slimearisemod.witch_slime_ball.detail1": "Used to craft Lingering Potions and Slime Solvent without a brewing stand",
 
   "tooltip.slimearisemod.cloud_slime_ball": "[Throw] Spawns a cloud that slows hit enemies down",
-  "tooltip.slimearisemod.cloud_slime_block": "[Place] Rains down slime",
+  "tooltip.slimearisemod.cloud_slime_block": "[Place/Signal] Rains down slime",
   "tooltip.slimearisemod.cloud_slime_block.detail1": "Slows down mobs directly beneath it",
   "tooltip.slimearisemod.cloud_slime_block.detail2": "Accelerates crop growth directly beneath it",
 
@@ -75,7 +78,7 @@
   "tooltip.slimearisemod.slime_bottle": "[Throw] Deploys a Slime Cushion on impact",
   "tooltip.slimearisemod.slime_bottle.detail1": "Creates a 3x3 cushion that negates fall damage on landing",
 
-  "tooltip.slimearisemod.slime_solvent": "[Throw/Use] Deals fixed damage / stops slime splitting",
+  "tooltip.slimearisemod.slime_solvent": "[Throw] Deals fixed damage / stops slime splitting",
   "tooltip.slimearisemod.slime_solvent.detail1": "Deals fixed damage to nearby slimes and prevents them from splitting on death",
 
   "item.slimearisemod.slimy_crown.fail.biome": "It only reacts within a swamp...",
@@ -204,7 +207,7 @@
   "advancements.slimearisemod.craft_cloud_slime_block.description": "Craft a Cloud Slime Block",
 
   "advancements.slimearisemod.angels_share.title": "Angel's Share",
-  "advancements.slimearisemod.angels_share.description": "Let a Farmland Slime nibble and replant mature potatoes (yields one fewer potato, but eliminates poisonous potatoes)",
+  "advancements.slimearisemod.angels_share.description": "Let a Farmland Slime nibble and replant mature potatoes",
   "advancements.slimearisemod.toxin_purifier.title": "Toxin Purifier",
   "advancements.slimearisemod.toxin_purifier.description": "Feed a poisonous potato to a Farmland Slime to purify it",
   "advancements.slimearisemod.guardian_of_the_soil.title": "Guardian of the Soil",

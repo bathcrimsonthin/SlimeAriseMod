@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "SWS",
-    "EGB",
-    "SXS"
+    "ECW",
+    "SGS",
+    "XAB"
   ],
   "key": {
     "G": {
@@ -24,6 +24,12 @@
     },
     "X": {
       "item": "slimearisemod:wither_slime_ball"
+    },
+    "A": {
+      "item": "slimearisemod:earth_slime_ball"
+    },
+    "C": {
+      "item": "slimearisemod:cloud_slime_ball"
     }
   },
   "result": {

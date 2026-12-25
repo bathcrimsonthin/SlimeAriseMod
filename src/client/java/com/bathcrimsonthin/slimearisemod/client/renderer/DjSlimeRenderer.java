@@ -5,7 +5,6 @@ import com.bathcrimsonthin.slimearisemod.client.model.DJSlimeModel;
 import com.bathcrimsonthin.slimearisemod.entity.DjSlimeEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -44,16 +43,34 @@ public class DjSlimeRenderer extends MobRenderer<DjSlimeEntity, DJSlimeModel> {
         this.shadowRadius = 0.25F * (float) entity.getSize();
 
         poseStack.pushPose();
+
         float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
+        float headYaw = Mth.rotLerp(partialTick, entity.yHeadRotO, entity.yHeadRot);
+        float netHeadYaw = headYaw - bodyYaw;
+        float headPitch = Mth.lerp(partialTick, entity.xRotO, entity.getXRot());
+        float ageInTicks = this.getBob(entity, partialTick);
+
+        // 死亡時の横倒し回転（deathTime）および向き回転を適用
+        this.setupRotations(entity, poseStack, ageInTicks, bodyYaw, partialTick, 1.0F);
         this.scale(entity, poseStack, partialTick);
 
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         poseStack.translate(0.0D, -1.501D, 0.0D);
 
+        float limbSwingAmount = 0.0F;
+        float limbSwing = 0.0F;
+        if (entity.isAlive()) {
+            limbSwingAmount = entity.walkAnimation.speed(partialTick);
+            limbSwing = entity.walkAnimation.position(partialTick);
+            if (limbSwingAmount > 1.0F) {
+                limbSwingAmount = 1.0F;
+            }
+        }
+        this.model.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+
         int overlay = getOverlayCoords(entity, this.getWhiteOverlayProgress(entity, partialTick));
 
-        // 1. コア（ジュークボックス柄）・目・口・サングラス（不透明パーツ）
+        // 1. コア（ジュークボックス柄）・目・口・サングラス・ヘッドホン（不透明パーツ）
         VertexConsumer opaqueConsumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         this.model.renderOpaqueParts(poseStack, opaqueConsumer, packedLight, overlay, 0xFFFFFFFF);
 

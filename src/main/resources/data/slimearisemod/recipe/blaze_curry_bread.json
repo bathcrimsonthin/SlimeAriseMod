@@ -1,12 +1,21 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
+  "category": "food",
   "ingredients": [
     {
       "item": "minecraft:bread"
     },
     {
-      "item": "minecraft:potato"
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "minecraft:cooked_beef"
+    },
+    {
+      "item": "minecraft:baked_potato"
     },
     {
       "item": "minecraft:carrot"
@@ -23,6 +32,6 @@
   ],
   "result": {
     "id": "slimearisemod:blaze_curry_bread",
-    "count": 1
+    "count": 3
   }
 }

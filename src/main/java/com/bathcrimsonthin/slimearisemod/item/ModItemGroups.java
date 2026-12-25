@@ -37,6 +37,7 @@ public class ModItemGroups {
                         output.accept(ModItems.SLIME_BOTTLE);
                         output.accept(ModItems.SLIME_SOLVENT);
                         output.accept(ModItems.PSEUDO_CELESTIAL_SPHERE);
+                        output.accept(ModItems.DOWSING_SLIME);
                         output.accept(ModItems.BLAZE_SLIME_SPAWN_EGG);
                         output.accept(ModItems.RABBIT_SLIME_SPAWN_EGG);
                         output.accept(ModItems.BOMB_SLIME_SPAWN_EGG);

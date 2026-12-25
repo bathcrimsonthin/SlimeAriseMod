@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.TimeUtil;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -73,6 +74,7 @@ public class FarmlandSlimeEntity extends Slime implements NeutralMob {
     private static final UniformInt PERSISTENT_ANGER_TIME = TimeUtil.rangeOfSeconds(20, 39);
     private static final int BASE_GROWTH_INTERVAL = 50;
     private static final int PURIFY_DURATION_TICKS = 40;
+    private static final float ENDURE_CHANCE = 0.5F; // 致命傷時に芋を食べて耐える確率（50%）
 
     @Nullable
     private UUID persistentAngerTarget;
@@ -154,6 +156,15 @@ public class FarmlandSlimeEntity extends Slime implements NeutralMob {
         if (!this.level().isClientSide && this.level() instanceof ServerLevel serverLevel) {
             this.updatePersistentAnger(serverLevel, true);
 
+            // 怒りが収まった場合にターゲットが残っていれば解除
+            LivingEntity currentTarget = this.getTarget();
+            if (currentTarget != null && (!currentTarget.isAlive()
+                    || !this.canAttack(currentTarget)
+                    || AlliedSlimeHelper.shouldProtectTarget(this, currentTarget)
+                    || (!AlliedSlimeHelper.isAlliedSlime(this) && !this.isAngry()))) {
+                this.setTarget(null);
+            }
+
             if (this.eatCooldownTicks > 0) {
                 this.eatCooldownTicks--;
             }
@@ -164,11 +175,12 @@ public class FarmlandSlimeEntity extends Slime implements NeutralMob {
             // 2. 内部ポテトの成長処理
             this.tickPotatoGrowth(serverLevel);
 
-            // 3. 体力が減っていて内部ポテトが育っている場合、食べて回復
-            if (this.eatCooldownTicks <= 0
+            // 3. 生存中で体力が減っていて内部ポテトが育っている場合、食べて回復
+            if (this.isAlive()
+                    && this.eatCooldownTicks <= 0
                     && this.getHealth() < this.getMaxHealth()
                     && this.getPotatoAge() >= 4) {
-                this.eatInnerPotatoToHeal(serverLevel);
+                this.eatInnerPotatoToHeal(serverLevel, false);
             }
 
             // 4. 周囲の耕地の湿潤維持 ＋ 「土壌の加護（踏み荒らし防止）」付与
@@ -212,6 +224,46 @@ public class FarmlandSlimeEntity extends Slime implements NeutralMob {
     }
 
     /**
+     * 致命傷を受けたとき、芋が育っていてクールダウンが終わっていれば
+     * 確率で (1) 芋を食べて耐える / (2) 回復せずにそのまま倒される を選ぶ
+     */
+    @Override
+    public void die(DamageSource damageSource) {
+        if (!this.level().isClientSide
+                && this.level() instanceof ServerLevel serverLevel
+                && !damageSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                && this.eatCooldownTicks <= 0
+                && this.getPotatoAge() >= 4
+                && this.random.nextFloat() < ENDURE_CHANCE) {
+            this.eatInnerPotatoToHeal(serverLevel, true);
+            this.deathTime = 0;
+            return;
+        }
+        super.die(damageSource);
+    }
+
+    /**
+     * 敵対状態（ターゲット保持中または怒り状態）かつ最小サイズでない場合のみ接触ダメージを与える
+     */
+    @Override
+    protected boolean isDealsDamage() {
+        if (this.isTiny()) {
+            return false;
+        }
+        return this.getTarget() != null || this.isAngry();
+    }
+
+    /**
+     * 敵対していないプレイヤーには接触攻撃を行わない
+     */
+    @Override
+    public void playerTouch(Player player) {
+        if (this.isDealsDamage() && (this.getTarget() == player || this.isAngryAt(player))) {
+            this.dealDamage(player);
+        }
+    }
+
+    /**
      * 右クリックでジャガイモ・ベイクドポテトを与えると回復、毒ジャガイモを与えると浄化開始
      */
     @Override
@@ -229,8 +281,9 @@ public class FarmlandSlimeEntity extends Slime implements NeutralMob {
                     this.setPotatoAge(Math.min(7, this.getPotatoAge() + (isBaked ? 2 : 1)));
                 }
                 // 怒り状態だった場合は鎮める
-                if (this.isAngryAt(player)) {
+                if (this.isAngryAt(player) || this.getTarget() == player) {
                     this.stopBeingAngry();
+                    this.setTarget(null);
                 }
 
                 if (!player.getAbilities().instabuild) {
@@ -337,10 +390,15 @@ public class FarmlandSlimeEntity extends Slime implements NeutralMob {
         }
     }
 
-    private void eatInnerPotatoToHeal(ServerLevel level) {
+    private void eatInnerPotatoToHeal(ServerLevel level, boolean enduring) {
         int age = this.getPotatoAge();
         float healAmount = 2.0F + age * 1.25F;
-        this.heal(healAmount);
+        if (enduring) {
+            // HPが0以下のときは LivingEntity#heal() が効かないため setHealth で直接復帰する
+            this.setHealth(Math.min(this.getMaxHealth(), Math.max(1.0F, healAmount)));
+        } else {
+            this.heal(healAmount);
+        }
         this.setPotatoAge(0);
         this.growthProgressTicks = 0;
         this.eatCooldownTicks = 30;
@@ -351,12 +409,17 @@ public class FarmlandSlimeEntity extends Slime implements NeutralMob {
         level.sendParticles(
                 new ItemParticleOption(ParticleTypes.ITEM, eatenItem),
                 this.getX(), this.getY(0.55D), this.getZ(),
-                10, 0.2D, 0.2D, 0.2D, 0.08D
+                16, 0.28D, 0.28D, 0.28D, 0.1D
         );
         level.sendParticles(
                 ParticleTypes.HEART,
                 this.getX(), this.getY(0.85D), this.getZ(),
-                2, 0.2D, 0.1D, 0.2D, 0.0D
+                6, 0.45D, 0.3D, 0.45D, 0.05D
+        );
+        level.sendParticles(
+                ParticleTypes.HAPPY_VILLAGER,
+                this.getX(), this.getY(0.65D), this.getZ(),
+                8, 0.4D, 0.3D, 0.4D, 0.05D
         );
     }
 
@@ -498,35 +561,6 @@ public class FarmlandSlimeEntity extends Slime implements NeutralMob {
         }
         return bestPos;
     }
-
-//    @Override
-//    protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
-//        super.dropCustomDeathLoot(level, damageSource, recentlyHit);
-//
-//        int size = this.getSize();
-//        int age = this.getPotatoAge();
-//
-//        int slimeBallCount = (size <= 1) ? this.random.nextInt(3) : (1 + this.random.nextInt(size));
-//        if (slimeBallCount > 0) {
-//            this.spawnAtLocation(new ItemStack(Items.SLIME_BALL, slimeBallCount));
-//        }
-//
-//        int potatoCount = 1;
-//        if (age >= 7) {
-//            potatoCount += 1 + this.random.nextInt(2);
-//        } else if (age >= 4) {
-//            potatoCount += this.random.nextInt(2);
-//        }
-//        if (size >= 4) {
-//            potatoCount += 1;
-//        }
-//        this.spawnAtLocation(new ItemStack(this.isOnFire() ? Items.BAKED_POTATO : Items.POTATO, potatoCount));
-//
-//        if (size >= 2 || this.random.nextFloat() < 0.5F) {
-//            int farmlandCount = (size >= 4) ? 2 : 1;
-//            this.spawnAtLocation(new ItemStack(Items.FARMLAND, farmlandCount));
-//        }
-//    }
 
     @Override
     public boolean hurt(DamageSource source, float amount) {

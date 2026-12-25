@@ -98,7 +98,8 @@ public class CloudSlimeEntity extends Slime {
     @Override
     public void setSize(int size, boolean resetHealth) {
         super.setSize(size, resetHealth);
-        double maxHealth = (double) (size * size);
+        // 体力を半減（中サイズ: 2, 大サイズ: 8）
+        double maxHealth = Math.max(1.0D, (double) (size * size) * 0.5D);
         this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(maxHealth);
         this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(0.0D);
         if (resetHealth) {
@@ -223,7 +224,8 @@ public class CloudSlimeEntity extends Slime {
             }
             this.setCloudCharge(1.0F);
 
-            double desiredHeight = 4.6D + (this.getSize() * 0.2D);
+            // 通常ジャンプでは当てにくいが届く高度（跳躍力上昇Iがあれば余裕で届く塩梅）
+            double desiredHeight = 4.15D + (this.getSize() * 0.15D);
             this.tickFloatingMovement(level, target, desiredHeight);
 
             this.performSlimeRain(level);
@@ -294,7 +296,8 @@ public class CloudSlimeEntity extends Slime {
             targetX = target.getX();
             targetZ = target.getZ();
             targetY = target.getY() + desiredHeightAboveGroundOrTarget;
-            speed = 0.036D;
+            // 追尾速度を現行(0.036D)の0.8倍に調整し、横移動で雨の範囲から抜け出しやすくする
+            speed = 0.0288D;
             this.lookAt(target, 12.0F, 12.0F);
         } else {
             if (--this.wanderChangeTimer <= 0) {
@@ -335,7 +338,7 @@ public class CloudSlimeEntity extends Slime {
 
     private void performSlimeRain(ServerLevel level) {
         double radius = this.getBbWidth() * 0.55D;
-        double rainBottomY = this.getY() - 9.0D;
+        double rainBottomY = this.getY() - 6.5D;
 
         int dropCount = 2 + this.getSize();
         for (int i = 0; i < dropCount; i++) {
@@ -343,7 +346,12 @@ public class CloudSlimeEntity extends Slime {
             double rz = this.getZ() + (this.random.nextDouble() * 2.0D - 1.0D) * radius;
             double ry = this.getY() + 0.05D;
             level.sendParticles(ModParticles.SLIME_RAIN, rx, ry, rz, 1, 0.0D, 0.0D, 0.0D, 0.0D);
-            level.sendParticles(ModParticles.SLIME_RAIN, rx, ry - 4.2D, rz, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+
+            // 途中でブロックや水面に遮られていない場合のみ下方の雨粒を表示
+            double lowerY = ry - 3.6D;
+            if (!SlimeRainHelper.isBlockedByCover(level, rx, this.getY(), rz, lowerY)) {
+                level.sendParticles(ModParticles.SLIME_RAIN, rx, lowerY, rz, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            }
         }
 
         if (this.tickCount % 25 == 0) {
@@ -351,14 +359,14 @@ public class CloudSlimeEntity extends Slime {
                     SoundEvents.WEATHER_RAIN, SoundSource.HOSTILE, 0.45F, 1.25F);
         }
 
-        // 10 tickごとに鈍足、20 tickごとに通常ダメージ(2.0F/3.0F) + 水に弱いモブ特攻(+4.0F)
+        // 10 tickごとに鈍足、20 tickごとに通常ダメージ(1.0F/1.5F) + 水に弱いモブ特攻(+4.0F)
         if (this.tickCount % 10 == 0) {
             AABB rainBox = new AABB(
                     this.getX() - radius, rainBottomY, this.getZ() - radius,
                     this.getX() + radius, this.getY(), this.getZ() + radius
             );
             int slownessAmp = (this.getSize() >= 4) ? 1 : 0;
-            float baseDamage = (this.getSize() >= 4) ? 3.0F : 2.0F;
+            float baseDamage = (this.getSize() >= 4) ? 1.5F : 1.0F;
             boolean applyDamage = (this.tickCount % 20 == 0);
 
             SlimeRainHelper.applyRainEffectsToEntities(

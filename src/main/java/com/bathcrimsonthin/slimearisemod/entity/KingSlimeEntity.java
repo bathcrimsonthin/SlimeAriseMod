@@ -31,6 +31,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.animal.Pufferfish;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.player.Player;
@@ -44,6 +45,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -318,7 +320,7 @@ public class KingSlimeEntity extends Slime {
         List<Slime> candidates = serverLevel.getEntitiesOfClass(
                 Slime.class,
                 this.getBoundingBox().inflate(18.0D),
-                s -> s.isAlive() && !(s instanceof KingSlimeEntity)
+                s -> s.isAlive() && !(s instanceof KingSlimeEntity) && !AlliedSlimeHelper.isAlliedSlime(s)
         );
         candidates.sort(Comparator.comparingDouble(this::distanceToSqr));
 
@@ -357,6 +359,10 @@ public class KingSlimeEntity extends Slime {
 
     // 4.0秒かけて周囲からスライムとエネルギーを吸い込む予兆演出
     private void tickAbsorbingState(ServerLevel serverLevel) {
+        // 吸い寄せたスライムや接触によってキングスライム自身が押し動かされないよう水平速度を固定
+        Vec3 selfMotion = this.getDeltaMovement();
+        this.setDeltaMovement(0.0D, Math.min(0.0D, selfMotion.y), 0.0D);
+
         this.absorbTimer--;
         float progress = 1.0F - ((float) this.absorbTimer / ABSORB_DURATION_TICKS);
         Vec3 center = this.position().add(0.0D, this.getBbHeight() * 0.65D, 0.0D);
@@ -376,31 +382,44 @@ public class KingSlimeEntity extends Slime {
 
         double pullFactor = 0.045D + 0.20D * (progress * progress);
 
-        for (UUID uuid : this.absorbingSlimeIds) {
+        Iterator<UUID> iterator = this.absorbingSlimeIds.iterator();
+        while (iterator.hasNext()) {
+            UUID uuid = iterator.next();
             Entity entity = serverLevel.getEntity(uuid);
-            if (entity instanceof Slime slime && slime.isAlive()) {
-                slime.setNoAi(true);
-                slime.setNoGravity(true);
+            if (!(entity instanceof Slime slime) || !slime.isAlive()) {
+                // 吸収途中で倒されたり消滅した個体はリストから除外する
+                iterator.remove();
+                continue;
+            }
 
-                Vec3 diff = center.subtract(slime.position());
-                double dist = diff.length();
-                Vec3 pull = (dist > 0.6D) ? diff.scale(pullFactor) : diff.scale(0.15D);
-                slime.setDeltaMovement(pull);
-                slime.hurtMarked = true;
+            // setNoAi(true) を使うと途中で倒れて分裂した際、子スライムにも NoAi が引き継がれて動かなくなるため使用しない
+            slime.setNoAi(false);
+            slime.setNoGravity(false);
+            slime.setTarget(null);
+            slime.getNavigation().stop();
+            slime.setJumping(false);
+            slime.xxa = 0.0F;
+            slime.zza = 0.0F;
+            slime.fallDistance = 0.0F;
 
-                if (this.absorbTimer % 2 == 0) {
-                    serverLevel.sendParticles(
-                            ParticleTypes.ITEM_SLIME,
-                            slime.getX(),
-                            slime.getY(0.5D),
-                            slime.getZ(),
-                            2,
-                            0.12D,
-                            0.12D,
-                            0.12D,
-                            0.04D
-                    );
-                }
+            Vec3 diff = center.subtract(slime.position());
+            double dist = diff.length();
+            Vec3 pull = (dist > 0.6D) ? diff.scale(pullFactor) : diff.scale(0.15D);
+            slime.setDeltaMovement(pull);
+            slime.hurtMarked = true;
+
+            if (this.absorbTimer % 2 == 0) {
+                serverLevel.sendParticles(
+                        ParticleTypes.ITEM_SLIME,
+                        slime.getX(),
+                        slime.getY(0.5D),
+                        slime.getZ(),
+                        2,
+                        0.12D,
+                        0.12D,
+                        0.12D,
+                        0.04D
+                );
             }
         }
 
@@ -414,6 +433,34 @@ public class KingSlimeEntity extends Slime {
             this.absorbingSlimeIds.clear();
             this.transformToGiant(serverLevel);
         }
+    }
+
+    // 吸収中のスライムおよび周囲の配下スライムに押されてキングスライムが移動するのを防ぐ
+    @Override
+    public void push(Entity entity) {
+        if (this.isAbsorbing() || entity instanceof Slime) {
+            return;
+        }
+        super.push(entity);
+    }
+
+    @Override
+    protected void doPush(Entity entity) {
+        if (this.isAbsorbing() || entity instanceof Slime) {
+            return;
+        }
+        super.doPush(entity);
+    }
+
+    private void releaseAbsorbingSlimes(ServerLevel serverLevel) {
+        for (UUID uuid : this.absorbingSlimeIds) {
+            Entity entity = serverLevel.getEntity(uuid);
+            if (entity instanceof Slime slime && slime.isAlive()) {
+                slime.setNoAi(false);
+                slime.setNoGravity(false);
+            }
+        }
+        this.absorbingSlimeIds.clear();
     }
 
     private void transformToGiant(ServerLevel serverLevel) {
@@ -852,10 +899,18 @@ public class KingSlimeEntity extends Slime {
         if (this.isInvulnerableTo(source)) {
             return false;
         }
-        if (source.getEntity() instanceof Slime || source.getDirectEntity() instanceof Slime) {
+        Entity attacker = source.getEntity();
+        Entity direct = source.getDirectEntity();
+
+        // 配下スライムおよびフグスライム死後に残るフグからの攻撃・トゲ反射ダメージを無効化
+        if (attacker instanceof Slime || direct instanceof Slime
+                || attacker instanceof Pufferfish || direct instanceof Pufferfish) {
             return false;
         }
-        if (source.is(DamageTypeTags.IS_EXPLOSION) && (source.getEntity() == null || source.getEntity() instanceof Slime)) {
+        if (source.is(DamageTypes.THORNS) && (attacker == null || attacker instanceof Slime || attacker instanceof Pufferfish)) {
+            return false;
+        }
+        if (source.is(DamageTypeTags.IS_EXPLOSION) && (attacker == null || attacker instanceof Slime)) {
             return false;
         }
         return super.hurt(source, amount);
@@ -890,7 +945,8 @@ public class KingSlimeEntity extends Slime {
                 && this.rangedCounterCooldown <= 0
                 && this.level() instanceof ServerLevel serverLevel
                 && damageSource.getEntity() instanceof LivingEntity attacker
-                && !(attacker instanceof Slime)) {
+                && !(attacker instanceof Slime)
+                && !(attacker instanceof Pufferfish)) {
             boolean isFarAttack = this.distanceToSqr(attacker) >= RANGED_COUNTER_MIN_DIST_SQR;
             if ((isProjectileAttack || isFarAttack) && this.random.nextFloat() < RANGED_COUNTER_CHANCE) {
                 this.triggerRangedCounter(serverLevel, attacker);
@@ -1075,6 +1131,9 @@ public class KingSlimeEntity extends Slime {
 
     @Override
     public void remove(Entity.RemovalReason reason) {
+        if (!this.level().isClientSide && this.level() instanceof ServerLevel serverLevel) {
+            this.releaseAbsorbingSlimes(serverLevel);
+        }
         if (this.isDeadOrDying()) {
             this.setSize(1, false);
         }
@@ -1123,7 +1182,9 @@ public class KingSlimeEntity extends Slime {
             this.mainBossEvent.setName(this.getDisplayName());
         }
         if (tag.contains("KingState")) {
-            this.setKingState(tag.getInt("KingState"));
+            int loadedState = tag.getInt("KingState");
+            // 吸収中にワールド再読み込みされた場合は通常状態に戻す
+            this.setKingState(loadedState == STATE_ABSORBING ? STATE_NORMAL : loadedState);
         }
         if (tag.contains("GiantArmorHp")) {
             this.giantArmorHp = tag.getFloat("GiantArmorHp");

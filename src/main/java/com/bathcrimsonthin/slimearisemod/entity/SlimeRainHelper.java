@@ -2,10 +2,12 @@ package com.bathcrimsonthin.slimearisemod.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.BambooSaplingBlock;
 import net.minecraft.world.level.block.BambooStalkBlock;
@@ -40,6 +42,41 @@ public final class SlimeRainHelper {
     }
 
     /**
+     * 雲の底面(topY)から対象位置(bottomY)までの間に、当たり判定のあるブロックまたは液体が存在するか判定する
+     */
+    public static boolean isBlockedByCover(ServerLevel level, double x, double topY, double z, double bottomY) {
+        int bx = Mth.floor(x);
+        int bz = Mth.floor(z);
+        int startY = Mth.floor(topY);
+        int endY = Mth.floor(bottomY);
+
+        if (startY < endY) {
+            return false;
+        }
+
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int y = startY; y >= endY; y--) {
+            pos.set(bx, y, bz);
+            BlockState state = level.getBlockState(pos);
+            if (!state.getFluidState().isEmpty()) {
+                return true;
+            }
+            if (!state.getCollisionShape(level, pos).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 上半身の両方の防具を装備しているか判定する
+     */
+    private static boolean hasUpperBodyArmor(LivingEntity entity) {
+        return !entity.getItemBySlot(EquipmentSlot.HEAD).isEmpty()
+                && !entity.getItemBySlot(EquipmentSlot.CHEST).isEmpty();
+    }
+
+    /**
      * 雨エリア内のエンティティへ移動速度低下とダメージ（通常ダメージ + 水に弱いモブ特攻）を適用する
      */
     public static void applyRainEffectsToEntities(
@@ -51,6 +88,8 @@ public final class SlimeRainHelper {
             float bonusDamage,
             boolean applyDamage
     ) {
+        double cloudBottomY = rainBox.maxY;
+
         List<LivingEntity> victims = level.getEntitiesOfClass(LivingEntity.class, rainBox,
                 e -> e != sourceEntity
                         && e.isAlive()
@@ -58,7 +97,20 @@ public final class SlimeRainHelper {
                         && (sourceEntity == null || !AlliedSlimeHelper.shouldProtectTarget(sourceEntity, e)));
 
         for (LivingEntity victim : victims) {
-            victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, slownessAmplifier, false, true));
+            // 雲から対象エンティティの頭頂・目線までの間にブロックまたは液体があれば雨を遮断
+            double targetCheckY = Math.max(victim.getEyeY(), victim.getBoundingBox().maxY - 0.1D);
+            if (isBlockedByCover(level, victim.getX(), cloudBottomY, victim.getZ(), targetCheckY)) {
+                continue;
+            }
+
+            // 上半身の防具（ヘルメットまたはチェストプレート）を着けている場合は移動速度低下レベル -1
+            int effectiveSlownessAmp = hasUpperBodyArmor(victim)
+                    ? slownessAmplifier - 1
+                    : slownessAmplifier;
+
+            if (effectiveSlownessAmp >= 0) {
+                victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, effectiveSlownessAmp, false, true));
+            }
 
             if (applyDamage) {
                 boolean weakToWater = isSensitiveToSlimeRain(victim);

@@ -1,7 +1,10 @@
 package com.bathcrimsonthin.slimearisemod.effect;
 
 import com.mojang.math.Transformation;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -25,21 +28,23 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class WitherPossessionEffect extends MobEffect {
 
     private static final double GAZE_RANGE = 28.0D;
-    private static final int GAZE_LOCK_TICKS = 10;       // 0.5秒凝視でロックオン
+    private static final int GAZE_LOCK_TICKS = 2;       // 0.1秒凝視でロックオン
     private static final int ATTACK_COOLDOWN_TICKS = 36;  // 1.8秒ごとに1セット（最大3発）砲撃可能
     private static final String FUNNEL_TAG = "slimearisemod_wither_funnel";
 
     private static final Map<UUID, PossessionState> STATES = new ConcurrentHashMap<>();
 
-    // サーバーの毎ティック終了時に、エフェクトが切れた・死亡した・ログアウトしたプレイヤーの頭を即座に消去する
     static {
+        // 1. サーバーの毎ティック終了時に、エフェクト切れ・死亡・ログアウト済みの頭を消去
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (STATES.isEmpty()) {
                 return;
@@ -55,10 +60,52 @@ public class WitherPossessionEffect extends MobEffect {
                 return false;
             });
         });
+
+        // 2. プレイヤーがワールドから切断・ログアウトした瞬間に即座に頭を消去（セーブ前に実行）
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            UUID playerUuid = handler.getPlayer().getUUID();
+            PossessionState state = STATES.remove(playerUuid);
+            if (state != null) {
+                state.discardDisplaysAcrossLevels(server);
+            }
+        });
+
+        // 3. サーバー停止（シングルプレイのワールド終了）時に残存する全ての頭を消去
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            STATES.values().forEach(state -> state.discardDisplaysAcrossLevels(server));
+            STATES.clear();
+            for (ServerLevel level : server.getAllLevels()) {
+                for (Entity entity : level.getAllEntities()) {
+                    if (entity.getTags().contains(FUNNEL_TAG)) {
+                        entity.discard();
+                    }
+                }
+            }
+        });
+
+        // 4. 強制終了や過去バージョンでワールドデータに保存されてしまった孤立ファンネルがロードされた瞬間に消去
+        ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> {
+            if (entity instanceof Display.ItemDisplay && entity.getTags().contains(FUNNEL_TAG)) {
+                if (!isTrackedDisplay(entity.getUUID())) {
+                    entity.discard();
+                }
+            }
+        });
     }
 
     public WitherPossessionEffect(MobEffectCategory category, int color) {
         super(category, color);
+    }
+
+    private static boolean isTrackedDisplay(UUID displayUuid) {
+        for (PossessionState state : STATES.values()) {
+            for (UUID tracked : state.displayEntityUuids) {
+                if (displayUuid.equals(tracked)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static LivingEntity findLivingEntityAcrossLevels(MinecraftServer server, UUID uuid) {
@@ -276,7 +323,7 @@ public class WitherPossessionEffect extends MobEffect {
         skull.setPosRaw(spawnPos.x, spawnPos.y, spawnPos.z);
         level.addFreshEntity(skull);
 
-        target.hurt(owner.damageSources().indirectMagic(skull, owner), 4.0F);
+//        target.hurt(owner.damageSources().indirectMagic(skull, owner), 4.0F);
 
         level.playSound(null, spawnPos.x, spawnPos.y, spawnPos.z,
                 SoundEvents.WITHER_SHOOT, SoundSource.PLAYERS, 0.85F, 1.15F + idx * 0.1F);
@@ -325,8 +372,9 @@ public class WitherPossessionEffect extends MobEffect {
             display.setInvulnerable(true);
             display.addTag(FUNNEL_TAG);
 
-            level.addFreshEntity(display);
+            // 先にUUIDを登録してからワールドに追加する（ENTITY_LOADイベントでの誤消去防止）
             this.displayEntityUuids[index] = display.getUUID();
+            level.addFreshEntity(display);
             return display;
         }
 

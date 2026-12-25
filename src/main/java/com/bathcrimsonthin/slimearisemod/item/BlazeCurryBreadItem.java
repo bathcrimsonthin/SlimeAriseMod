@@ -22,8 +22,8 @@ import java.util.List;
 public class BlazeCurryBreadItem extends Item {
 
     public static final FoodProperties BLAZE_CURRY_BREAD_FOOD = new FoodProperties.Builder()
-            .nutrition(10)
-            .saturationModifier(0.8F)
+            .nutrition(12)
+            .saturationModifier(0.85F)
             .build();
 
     public BlazeCurryBreadItem(Properties properties) {
