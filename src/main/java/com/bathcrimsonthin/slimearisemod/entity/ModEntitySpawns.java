@@ -281,6 +281,7 @@ public final class ModEntitySpawns {
         registerOverworldSpawnPlacement(ModEntities.BOMB_SLIME);
         registerOverworldSpawnPlacement(ModEntities.CLOUD_SLIME);
         registerOverworldSpawnPlacement(ModEntities.DJ_SLIME);
+        registerOverworldSpawnPlacement(ModEntities.MOON_SLIME);
 
         // 耕地スライム専用：暗所かつ夜間の耕地周辺・村周辺にスポーン
         SpawnPlacements.register(
@@ -356,6 +357,7 @@ public final class ModEntitySpawns {
         addScaledSpawn(targetSelector, ModEntities.CLOUD_SLIME, config.overworld.cloudSlime);
         addScaledSpawn(targetSelector, ModEntities.FARMLAND_SLIME, config.overworld.farmlandSlime);
         addScaledSpawn(targetSelector, ModEntities.DJ_SLIME, config.overworld.djSlime);
+        addScaledSpawn(targetSelector, ModEntities.MOON_SLIME, config.overworld.moonSlime);
     }
 
     private static void registerNetherBiomeSpawns(SlimeAriseConfig config) {
@@ -432,6 +434,7 @@ public final class ModEntitySpawns {
                 ModEntities.BOMB_SLIME,
                 ModEntities.FARMLAND_SLIME,
                 ModEntities.DJ_SLIME,
+                ModEntities.MOON_SLIME,
                 ModEntities.BLAZE_SLIME,
                 ModEntities.WITHER_SLIME,
                 ModEntities.ENDER_SLIME,

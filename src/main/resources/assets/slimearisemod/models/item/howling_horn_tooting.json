@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "slimearisemod:item/howling_horn"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [ 0, -125, 0 ],
+      "translation": [ -1.0, 2.0, 2.0 ],
+      "scale": [ 0.5, 0.5, 0.5 ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [ 0, 55, 0 ],
+      "translation": [ -1.0, 2.0, 2.0 ],
+      "scale": [ 0.5, 0.5, 0.5 ]
+    },
+    "firstperson_righthand": {
+      "rotation": [ 0, -55, 5 ],
+      "translation": [ -1.0, -2.5, -5.0 ],
+      "scale": [ 1.0, 1.0, 1.0 ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [ 0, 125, -5 ],
+      "translation": [ -1.0, -2.5, -5.0 ],
+      "scale": [ 1.0, 1.0, 1.0 ]
+    }
+  }
+}

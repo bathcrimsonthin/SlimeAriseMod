@@ -29,6 +29,12 @@ public final class ModEffects {
             new WitherPossessionEffect(MobEffectCategory.BENEFICIAL, 0x2B2B2B)
     );
 
+    public static final Holder<MobEffect> LUNACY = Registry.registerForHolder(
+            BuiltInRegistries.MOB_EFFECT,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "lunacy"),
+            new LunacyEffect(MobEffectCategory.HARMFUL, 0xC8DCFF)
+    );
+
     private ModEffects() {
     }
 

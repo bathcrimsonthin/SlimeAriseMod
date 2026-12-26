@@ -110,6 +110,19 @@
   "item.slimearisemod.wither_slime_spawn_egg": "Wither Slime Spawn Egg",
   "item.slimearisemod.king_slime_spawn_egg": "King Slime Spawn Egg",
 
+  "item.slimearisemod.moon_slime_ball": "Moon Slime Ball",
+  "message.slimearisemod.moon_slime_ball.cannot_use": "Cannot be used without moonlight",
+
+  "item.slimearisemod.howling_horn": "Howling Horn",
+  "message.slimearisemod.howling_horn.phase_0": "Moon Phase: Full Moon",
+  "message.slimearisemod.howling_horn.phase_1": "Moon Phase: Waning Gibbous",
+  "message.slimearisemod.howling_horn.phase_2": "Moon Phase: Last Quarter",
+  "message.slimearisemod.howling_horn.phase_3": "Moon Phase: Waning Crescent",
+  "message.slimearisemod.howling_horn.phase_4": "Moon Phase: New Moon",
+  "message.slimearisemod.howling_horn.phase_5": "Moon Phase: Waxing Crescent",
+  "message.slimearisemod.howling_horn.phase_6": "Moon Phase: First Quarter",
+  "message.slimearisemod.howling_horn.phase_7": "Moon Phase: Waxing Gibbous",
+
   "itemGroup.slimearisemod.slime_arise_tab": "Slime Arise",
 
   "entity.slimearisemod.earth_slime": "Earth Slime",
@@ -135,6 +148,12 @@
   "entity.slimearisemod.king_slime": "King Slime",
   "entity.slimearisemod.king_slime.giant_armor": "King Slime - Giant Armor",
   "entity.slimearisemod.slime_field": "Slime Field",
+
+  "entity.slimearisemod.moon_slime": "Moon Slime",
+  "entity.slimearisemod.moon_beam": "Moon Beam",
+  "item.slimearisemod.moon_slime_spawn_egg": "Moon Slime Spawn Egg",
+
+  "effect.slimearisemod.lunacy": "Lunacy",
 
   "advancements.slimearisemod.root.title": "Slime Arise",
   "advancements.slimearisemod.root.description": "Obtain a Slimeball and step into a world of new slimes",
@@ -218,5 +237,10 @@
   "advancement.slimearisemod.craft_slime_solvent.title": "Slime Dissolution",
   "advancement.slimearisemod.craft_slime_solvent.description": "Craft a Slime Solvent",
 
-  "entity.slimearisemod.dj_slime.dislike_disc": "The DJ Slime doesn't seem to vibe with this disc..."
+  "entity.slimearisemod.dj_slime.dislike_disc": "The DJ Slime doesn't seem to vibe with this disc...",
+
+  "advancements.slimearisemod.slay_moon_slime.title": "Against the Moonlight",
+  "advancements.slimearisemod.slay_moon_slime.description": "Defeat a Moon Slime",
+  "advancements.slimearisemod.craft_howling_horn.title": "Howling at the Moon",
+  "advancements.slimearisemod.craft_howling_horn.description": "Craft a Howling Horn"
 }

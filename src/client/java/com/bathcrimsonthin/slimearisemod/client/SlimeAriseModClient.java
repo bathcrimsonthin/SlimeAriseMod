@@ -93,6 +93,8 @@ public class SlimeAriseModClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.RISING_CLOUD_SLIME, RisingCloudSlimeRenderer::new);
 		EntityRendererRegistry.register(ModEntities.FARMLAND_SLIME, FarmlandSlimeRenderer::new);
 		EntityRendererRegistry.register(ModEntities.DJ_SLIME, DjSlimeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.MOON_SLIME, MoonSlimeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.MOON_BEAM, MoonBeamRenderer::new);
 
 		// パーティクルのファクトリ登録
 		ParticleFactoryRegistry.getInstance().register(
@@ -129,6 +131,13 @@ public class SlimeAriseModClient implements ClientModInitializer {
 		ItemProperties.register(
 				ModItems.PSEUDO_CELESTIAL_SPHERE,
 				ResourceLocation.withDefaultNamespace("blocking"),
+				(stack, level, entity, seed) ->
+						entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F
+		);
+
+		ItemProperties.register(
+				ModItems.HOWLING_HORN,
+				ResourceLocation.withDefaultNamespace("tooting"),
 				(stack, level, entity, seed) ->
 						entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F
 		);

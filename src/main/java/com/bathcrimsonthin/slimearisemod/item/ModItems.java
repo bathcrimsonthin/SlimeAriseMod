@@ -228,6 +228,15 @@ public class ModItems {
     public static final Item DOWSING_SLIME = registerItem("dowsing_slime",
             new DowsingSlimeItem(new Item.Properties().durability(64)));
 
+    public static final Item MOON_SLIME_SPAWN_EGG = registerItem("moon_slime_spawn_egg",
+            new SpawnEggItem(ModEntities.MOON_SLIME, 0x141A33, 0xDCE6FF, new Item.Properties()));
+
+    public static final Item MOON_SLIME_BALL = registerItem("moon_slime_ball",
+            new MoonSlimeBallItem(new Item.Properties()));
+
+    public static final Item HOWLING_HORN = registerItem("howling_horn",
+            new HowlingHornItem(new Item.Properties().stacksTo(1)));
+
     // 初期化メソッド(onInitializeから呼ぶ)
     public static void registerModItems() {
         SlimeAriseMod.LOGGER.info("Registering Mod Items for " + SlimeAriseMod.MOD_ID);

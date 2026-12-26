@@ -111,6 +111,19 @@
   "item.slimearisemod.wither_slime_spawn_egg": "ウィザースライムのスポーンエッグ",
   "item.slimearisemod.king_slime_spawn_egg": "キングスライムのスポーンエッグ",
 
+  "item.slimearisemod.moon_slime_ball": "ムーンスライムボール",
+  "message.slimearisemod.moon_slime_ball.cannot_use": "月光が届かない場所では使用できません",
+
+  "item.slimearisemod.howling_horn": "遠吠えの角笛",
+  "message.slimearisemod.howling_horn.phase_0": "月齢：満月",
+  "message.slimearisemod.howling_horn.phase_1": "月齢：十六夜（更待月）",
+  "message.slimearisemod.howling_horn.phase_2": "月齢：下弦の月",
+  "message.slimearisemod.howling_horn.phase_3": "月齢：有明の月（二十六夜）",
+  "message.slimearisemod.howling_horn.phase_4": "月齢：新月",
+  "message.slimearisemod.howling_horn.phase_5": "月齢：三日月",
+  "message.slimearisemod.howling_horn.phase_6": "月齢：上弦の月",
+  "message.slimearisemod.howling_horn.phase_7": "月齢：十三夜（小望月）",
+
   "itemGroup.slimearisemod.slime_arise_tab": "Slime Arise",
 
   "entity.slimearisemod.earth_slime": "地球スライム",
@@ -136,6 +149,12 @@
   "entity.slimearisemod.king_slime": "キングスライム",
   "entity.slimearisemod.king_slime.giant_armor": "キングスライム - ギガントアーマー",
   "entity.slimearisemod.slime_field": "スライムフィールド",
+
+  "entity.slimearisemod.moon_slime": "月スライム",
+  "entity.slimearisemod.moon_beam": "月光の柱",
+  "item.slimearisemod.moon_slime_spawn_egg": "月スライムのスポーンエッグ",
+
+  "effect.slimearisemod.lunacy": "狂気",
 
   "advancements.slimearisemod.root.title": "Slime Arise",
   "advancements.slimearisemod.root.description": "スライムボールを手に入れ、新たなスライムたちの世界へ踏み出す",
@@ -219,5 +238,10 @@
   "advancement.slimearisemod.craft_slime_solvent.title": "粘液溶解",
   "advancement.slimearisemod.craft_slime_solvent.description": "粘液溶解液を作成する",
 
-  "entity.slimearisemod.dj_slime.dislike_disc": "DJスライムはこのレコードの気分ではないようだ…"
+  "entity.slimearisemod.dj_slime.dislike_disc": "DJスライムはこのレコードの気分ではないようだ…",
+
+  "advancements.slimearisemod.slay_moon_slime.title": "月光への反逆",
+  "advancements.slimearisemod.slay_moon_slime.description": "ムーンスライムを討伐する",
+  "advancements.slimearisemod.craft_howling_horn.title": "月に吠える",
+  "advancements.slimearisemod.craft_howling_horn.description": "遠吠えの角笛を作成する"
 }

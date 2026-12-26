@@ -1,0 +1,37 @@
+{
+  "parent": "slimearisemod:slay_moon_slime",
+  "display": {
+    "icon": {
+      "id": "slimearisemod:howling_horn"
+    },
+    "title": {
+      "translate": "advancements.slimearisemod.craft_howling_horn.title"
+    },
+    "description": {
+      "translate": "advancements.slimearisemod.craft_howling_horn.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_howling_horn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "slimearisemod:howling_horn"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_howling_horn"
+    ]
+  ]
+}

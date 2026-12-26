@@ -296,6 +296,27 @@ public class ModEntities {
                     .build("dj_slime")
     );
 
+    public static final EntityType<MoonSlimeEntity> MOON_SLIME = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "moon_slime"),
+            EntityType.Builder.of(MoonSlimeEntity::new, MobCategory.MONSTER)
+                    .sized(0.5202F, 0.5202F)
+                    .eyeHeight(0.325F)
+                    .spawnDimensionsScale(4.0F)
+                    .clientTrackingRange(10)
+                    .build("moon_slime")
+    );
+
+    public static final EntityType<MoonBeamEntity> MOON_BEAM = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(SlimeAriseMod.MOD_ID, "moon_beam"),
+            EntityType.Builder.<MoonBeamEntity>of(MoonBeamEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .clientTrackingRange(10)
+                    .updateInterval(1)
+                    .build("moon_beam")
+    );
+
     public static void registerModEntities() {
         SlimeAriseMod.LOGGER.info("Registering Mod Entities for " + SlimeAriseMod.MOD_ID);
 
@@ -314,5 +335,6 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(CLOUD_SLIME, CloudSlimeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(FARMLAND_SLIME, FarmlandSlimeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(DJ_SLIME, DjSlimeEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(MOON_SLIME, MoonSlimeEntity.createAttributes());
     }
 }

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "slimearisemod:item/howling_horn"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "minecraft:tooting": 1
+      },
+      "model": "slimearisemod:item/howling_horn_tooting"
+    }
+  ]
+}

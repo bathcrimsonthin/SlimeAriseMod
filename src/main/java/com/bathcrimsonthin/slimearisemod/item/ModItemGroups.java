@@ -27,6 +27,7 @@ public class ModItemGroups {
                         output.accept(ModItems.ENDER_SLIME_BALL);
                         output.accept(ModItems.WITHER_SLIME_BALL);
                         output.accept(ModItems.EARTH_SLIME_BALL);
+                        output.accept(ModItems.MOON_SLIME_BALL);
                         output.accept(ModItems.CLOUD_SLIME_BALL);
                         output.accept(ModItems.CLOUD_SLIME_BLOCK);
                         output.accept(ModItems.BLAZE_CURRY_BREAD);
@@ -37,6 +38,7 @@ public class ModItemGroups {
                         output.accept(ModItems.SLIME_BOTTLE);
                         output.accept(ModItems.SLIME_SOLVENT);
                         output.accept(ModItems.PSEUDO_CELESTIAL_SPHERE);
+                        output.accept(ModItems.HOWLING_HORN);
                         output.accept(ModItems.DOWSING_SLIME);
                         output.accept(ModItems.BLAZE_SLIME_SPAWN_EGG);
                         output.accept(ModItems.RABBIT_SLIME_SPAWN_EGG);
@@ -47,6 +49,7 @@ public class ModItemGroups {
                         output.accept(ModItems.STONECUTTER_SLIME_SPAWN_EGG);
                         output.accept(ModItems.WITHER_SLIME_SPAWN_EGG);
                         output.accept(ModItems.EARTH_SLIME_SPAWN_EGG);
+                        output.accept(ModItems.MOON_SLIME_SPAWN_EGG);
                         output.accept(ModItems.END_CRYSTAL_SLIME_SPAWN_EGG);
                         output.accept(ModItems.CLOUD_SLIME_SPAWN_EGG);
                         output.accept(ModItems.FARMLAND_SLIME_SPAWN_EGG);

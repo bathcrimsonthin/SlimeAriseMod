@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MHM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "slimearisemod:moon_slime_ball"
+    },
+    "H": {
+      "item": "minecraft:goat_horn"
+    }
+  },
+  "result": {
+    "id": "slimearisemod:howling_horn",
+    "count": 1
+  }
+}

@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "ECW",
-    "SGS",
+    "SGM",
     "XAB"
   ],
   "key": {
@@ -27,6 +27,9 @@
     },
     "A": {
       "item": "slimearisemod:earth_slime_ball"
+    },
+    "M": {
+      "item": "slimearisemod:moon_slime_ball"
     },
     "C": {
       "item": "slimearisemod:cloud_slime_ball"

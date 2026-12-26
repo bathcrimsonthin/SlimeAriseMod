@@ -159,6 +159,7 @@ public class SlimeAriseConfig {
         public SpawnEntry witchSlime = new SpawnEntry(35, 2, 4);
         public SpawnEntry enderSlime = new SpawnEntry(35, 2, 4);
         public SpawnEntry earthSlime = new SpawnEntry(35, 2, 4);
+        public SpawnEntry moonSlime = new SpawnEntry(35, 2, 4);
 
         // レア枠（周囲にスライムを連れて出現）：重み(20)で1匹ずつ出現
         public SpawnEntry djSlime = new SpawnEntry(20, 1, 1);
@@ -258,6 +259,7 @@ public class SlimeAriseConfig {
 
         if (overworld == null) overworld = new OverworldSpawns();
         if (overworld.earthSlime == null) overworld.earthSlime = new SpawnEntry(35, 2, 4);
+        if (overworld.moonSlime == null) overworld.moonSlime = new SpawnEntry(35, 2, 4);
         if (overworld.cloudSlime == null) overworld.cloudSlime = new SpawnEntry(70, 2, 5);
         if (overworld.farmlandSlime == null) overworld.farmlandSlime = new SpawnEntry(70, 2, 5);
         if (overworld.djSlime == null) overworld.djSlime = new SpawnEntry(20, 1, 1);
